@@ -67,3 +67,14 @@ linear-gradient(35deg,var(--green-pale),var(--sand));display:flex;align-items:ce
 .resource-card .calendar-pending{background:var(--blue-dark);color:#fff;cursor:default}
 
 .calendar-overview .resource-card .action{width:250px;max-width:100%;text-align:center}
+
+/* Live family calendar (Google Calendar kept up to date by GreenSIMS). */
+main#main-content > section.calendar-overview + section.live-cal{padding-top:40px!important}
+.live-cal__intro{max-width:760px}
+.live-cal__buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.live-cal__buttons .action{min-width:250px;white-space:nowrap}
+.live-cal .info-card p{margin:0 0 10px}
+.live-cal .info-card p:last-child{margin-bottom:0}
+.live-cal__note{margin-top:22px}
+.live-cal__note p{margin:0}
+@media(max-width:600px){.live-cal__buttons .action{width:100%;min-width:0}}
