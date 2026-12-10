@@ -91,7 +91,7 @@ header{width:730px}
 .logo{width:10cm;height:calc(10cm * 353 / 2044 * .84);overflow:hidden}
 .logo img{width:100%;display:block}
 .rule{height:1px;background:#D5DDD3;margin-top:6px}
-h1{margin:12px 0 0 9px;font-family:Lexend,sans-serif;font-weight:700;font-size:22pt;line-height:1.2;color:#244F35}
+h1{margin:6px 0 0 9px;font-family:Lexend,sans-serif;font-weight:700;font-size:22pt;line-height:1.2;color:#244F35}
 /* Grid sizes are even whole CSS pixels so every 1px line sits on the same grid and shows at one even weight. */
 main{display:grid;grid-template-columns:repeat(3,225px);column-gap:27px;row-gap:19px;margin-top:16px;align-content:start}
 table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:9pt;text-align:center}
