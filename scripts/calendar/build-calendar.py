@@ -84,10 +84,10 @@ TEMPLATE = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 body{margin:0;width:210mm;height:297mm;padding:48px 0 44px 32px;font-family:Comfortaa,sans-serif;color:#1f2a22;display:flex;flex-direction:column}
-header{height:168px;width:730px;text-align:center}
-header img{height:84px;display:block;margin:0 auto}
-header p{margin:.5mm 0 0;line-height:1.2;font-size:10pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2f6b2a}
-h1{margin:14px 0 0;font-size:21pt;line-height:1.2}
+/* Logo from the Greenacre style guide: 'Stacked with motto', centred, used exactly as supplied. */
+header{width:730px;text-align:center}
+header img{width:420px;display:block;margin:0 auto}
+h1{margin:-6px 0 0;font-size:18pt;line-height:1.2;color:#244F35}
 /* Grid sizes are even whole CSS pixels so every 1px line sits on the same grid and shows at one even weight. */
 main{display:grid;grid-template-columns:repeat(3,225px);column-gap:27px;row-gap:19px;margin-top:16px;align-content:start}
 table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:9pt;text-align:center}
@@ -109,8 +109,8 @@ footer ul{display:flex;justify-content:center;gap:9mm;margin:0;padding:0;list-st
 footer li{display:flex;align-items:center;gap:2mm}
 footer i{width:18px;height:18px;border:1px solid #7d827d}
 </style></head><body>
-<header><img src="../../assets/images/greenacre-logo.png" alt="Greenacre International School crest">
-<p>Greenacre International School</p><h1>{{TITLE}}</h1></header>
+<header><img src="../../assets/images/brand/logo-stacked-motto.png" alt="Greenacre International School. Growing together, Learning together, Working together">
+<h1>{{TITLE}}</h1></header>
 <main>{{MONTHS}}</main>
 <footer><ul>{{KEY}}</ul></footer>
 </body></html>
