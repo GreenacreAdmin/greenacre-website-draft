@@ -81,13 +81,17 @@ TEMPLATE = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Comfortaa;font-weight:400;src:url(fonts/comfortaa-latin-400-normal.woff2)}
 @font-face{font-family:Comfortaa;font-weight:700;src:url(fonts/comfortaa-latin-700-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:700;src:url(fonts/lexend-latin-700-normal.woff2)}
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 body{margin:0;width:210mm;height:297mm;padding:48px 0 44px 32px;font-family:Comfortaa,sans-serif;color:#1f2a22;display:flex;flex-direction:column}
-/* Logo from the Greenacre style guide: 'Stacked with motto', centred, used exactly as supplied. */
-header{width:730px;text-align:center}
-header img{width:420px;display:block;margin:0 auto}
-h1{margin:-6px 0 0;font-size:18pt;line-height:1.2;color:#244F35}
+/* Header as in the Greenacre style guide: 'Side by side with motto' logo top left, about 10 cm wide,
+   empty strip under the crest cropped (16%), thin #D5DDD3 line under it; title 22 pt bold Lexend, Greenacre Green. */
+header{width:730px}
+.logo{width:10cm;height:calc(10cm * 353 / 2044 * .84);overflow:hidden}
+.logo img{width:100%;display:block}
+.rule{height:1px;background:#D5DDD3;margin-top:6px}
+h1{margin:6px 0 0 9px;font-family:Lexend,sans-serif;font-weight:700;font-size:22pt;line-height:1.2;color:#244F35}
 /* Grid sizes are even whole CSS pixels so every 1px line sits on the same grid and shows at one even weight. */
 main{display:grid;grid-template-columns:repeat(3,225px);column-gap:27px;row-gap:19px;margin-top:16px;align-content:start}
 table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:9pt;text-align:center}
@@ -109,8 +113,8 @@ footer ul{display:flex;justify-content:center;gap:9mm;margin:0;padding:0;list-st
 footer li{display:flex;align-items:center;gap:2mm}
 footer i{width:18px;height:18px;border:1px solid #7d827d}
 </style></head><body>
-<header><img src="../../assets/images/brand/logo-stacked-motto.png" alt="Greenacre International School. Growing together, Learning together, Working together">
-<h1>{{TITLE}}</h1></header>
+<header><div class="logo"><img src="../../assets/images/brand/logo-side-by-side-motto.png" alt="Greenacre International School. Growing together, Learning together, Working together"></div>
+<div class="rule"></div><h1>{{TITLE}}</h1></header>
 <main>{{MONTHS}}</main>
 <footer><ul>{{KEY}}</ul></footer>
 </body></html>
