@@ -345,6 +345,8 @@ def build_team(part, fetch_photos):
     if len(people) < now / 2:
         problems.append(f'Our Team: the feed lists {len(people)} staff but the page shows {now}; page kept. Check GreenSIMS.')
         return
+    website_names = json.loads((HERE / 'team-website-names.json').read_text())
+    people = [{**p, **website_names.get(p['key'], {})} for p in people]
     photos_file = HERE / 'team-photos.json'
     photos = json.loads(photos_file.read_text())
     out = ''
