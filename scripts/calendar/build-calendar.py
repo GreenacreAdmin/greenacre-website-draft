@@ -87,7 +87,7 @@ body{margin:0;width:210mm;height:297mm;padding:48px 0 44px 32px;font-family:Comf
 /* Logo from the Greenacre style guide: 'Stacked with motto', centred, used exactly as supplied. */
 header{width:730px;text-align:center}
 header img{width:420px;display:block;margin:0 auto}
-h1{margin:8px 0 0;font-size:21pt;line-height:1.2;color:#244F35}
+h1{margin:-6px 0 0;font-size:18pt;line-height:1.2;color:#244F35}
 /* Grid sizes are even whole CSS pixels so every 1px line sits on the same grid and shows at one even weight. */
 main{display:grid;grid-template-columns:repeat(3,225px);column-gap:27px;row-gap:19px;margin-top:16px;align-content:start}
 table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:9pt;text-align:center}
