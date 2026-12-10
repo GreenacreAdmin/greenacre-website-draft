@@ -291,31 +291,44 @@ def slug(text):
 
 
 def team_photo(person, photos, fetch_photos):
-    """The served photo file for a person, fetching and resizing a GreenSIMS photo when it is new or changed."""
+    """The served photo file for a person (None = the no-photo placeholder).
+
+    GreenSIMS changes photo_url whenever a photo changes, so a photo is only downloaded when its
+    address is new. A copy is kept with the site, so Our Team never depends on GreenSIMS being up.
+    photo_url null means no photo (new staff, or removed on purpose): show the placeholder, never an old photo."""
     key, url = person['key'], person.get('photo_url')
     entry = photos.get(key)
-    if not url or not fetch_photos:
-        return entry['file'] if entry else None
+    if not fetch_photos:
+        return entry['file'] if entry and entry.get('url', '') is not None else None
+    if not url:
+        if entry and entry.get('url', '') is not None:
+            notes.append(f'Our Team: {person["name"]} has no photo in GreenSIMS; showing the placeholder.')
+        if entry:
+            entry['url'] = None
+        return None
+    if entry and entry.get('url') == url:
+        return entry['file']
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'greenacre-website-update'}), timeout=60) as r:
             raw = r.read()
     except Exception as e:
-        notes.append(f'Our Team: could not fetch the photo for {person["name"]} ({e}); kept {"the current photo" if entry else "the placeholder"}.')
-        return entry['file'] if entry else None
+        keep = entry and entry.get('url') is not None
+        notes.append(f'Our Team: could not fetch the photo for {person["name"]} ({e}); kept {"the current photo" if keep else "the placeholder"}, will try again tomorrow.')
+        return entry['file'] if keep else None
     digest = hashlib.sha256(raw).hexdigest()
     if entry and entry.get('source_sha256') in (None, digest):
-        if entry.get('source_sha256') is None:
-            entry['source_sha256'] = digest  # first look: remember GreenSIMS's photo, keep the approved website crop
+        # Same picture at a new address (or the first look at it): keep the website's approved copy.
+        entry.update(source_sha256=digest, url=url)
         return entry['file']
     from PIL import Image  # only needed for a new or changed photo
     im = Image.open(io.BytesIO(raw)).convert('RGBA')
-    side = min(im.size)
+    side = min(im.size)  # GreenSIMS photos are already square; this only guards against an odd one
     im = im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width + side) // 2, (im.height + side) // 2))
     if side > 384:
         im = im.resize((384, 384), Image.LANCZOS)
     name = f'team-{key}-gs-{digest[:8]}.webp'
     im.save(ROOT / 'assets/images/optimized' / name, 'WEBP', quality=80, method=6)
-    photos[key] = {'file': name, 'source_sha256': digest}
+    photos[key] = {'file': name, 'source_sha256': digest, 'url': url}
     notes.append(f'Our Team: {"new" if not entry else "updated"} photo for {person["name"]} from GreenSIMS.')
     return name
 
