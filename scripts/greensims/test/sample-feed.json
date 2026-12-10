@@ -1,0 +1,1199 @@
+{
+ "feed_version": 1,
+ "generated_at": "2026-12-10T10:56:30Z",
+ "clubs": {
+  "cycle_title": "Term 1 2026-27",
+  "status": "final",
+  "term_label": "Term 1",
+  "year_label": "2026-27",
+  "starts_on": "2026-09-07",
+  "ends_on": "2026-12-14",
+  "items": [
+   {
+    "title": "Colour Sand Art Club",
+    "description": "Colour Sand Art Club is a fun and engaging space where students explore art through colours, textures and patterns using coloured sand. Students will learn how to carefully place and layer sand onto picture templates to create vibrant and eye-catching designs. This club focuses on improving concentration, patience and attention to detail while allowing students to enjoy a relaxing and imaginative artistic experience.",
+    "leader": "Ms Piaew",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Digital Games and Challenges",
+    "description": "This club introduces students to a range of educational and creative digital games and challenges, including platforms such as Kahoot, Blooket and Infinite Craft. Activities could include quizzes, team challenges, problem-solving and creative digital tasks.",
+    "leader": "Ms Santana",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "slots": []
+   },
+   {
+    "title": "Fantasy Premier League Club",
+    "description": "Join our Fantasy Premier League Club. Students will create and manage their own fantasy football teams, make transfers, choose captains and compete against friends throughout the Premier League season. The club is a fun way to develop football knowledge, strategic thinking, decision-making and friendly competition while following the action on the pitch. Whether you're a football expert or just getting started, everyone is welcome!",
+    "leader": "Mr Richard",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Fitness Club",
+    "description": "The General Fitness Club is a fun and active club designed to help students improve their overall fitness, strength, coordination, endurance and confidence. Sessions will include a variety of bodyweight exercises, fitness challenges, circuits, team workouts, running, mobility and movement-based games. The club will also encourage students to develop a greater awareness of health and wellbeing, including the importance of regular exercise, good nutrition, hydration, recovery and healthy lifestyle habits. The main focus is on participation, personal improvement and teamwork.",
+    "leader": "Ms Nadia",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "FS Childcare",
+    "description": "FS Childcare is a calm, happy space at the end of the day. Children will be supervised and kept busy with songs, games and simple activities while they enjoy a relaxed end to their school day.",
+    "leader": "Ms Pat",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     -1,
+     0
+    ],
+    "slots": []
+   },
+   {
+    "title": "Manga Club",
+    "description": "Are you a fan of Pokémon, Naruto, One Piece or graphic novels? Do you love to draw, read and chat about your favourite characters? Students will learn to sketch manga eyes, hair and action poses, share favourite manga books and enjoy clips of family-friendly anime series and movies together. No professional drawing skills are needed, just bring your imagination and your favourite characters!",
+    "leader": "Mr James",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "Music Club",
+    "description": "This club focuses on helping students develop a strong foundation in music. Students will learn to read international music notes, understand rhythm and correct beat, play basic musical instruments and build confidence and creativity through music. Students will learn the basics of music theory and gain hands-on experience playing instruments in a fun and supportive environment.",
+    "leader": "Ms Eh Nyaw",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sketch Club",
+    "description": "A relaxed and creative art club for students who enjoy drawing, doodling and experimenting with new ideas. Students will explore sketching techniques, character design, animals, landscapes, objects, cartoons, perspective and different drawing styles through fun weekly challenges and creative prompts. Students can develop their existing skills, try new techniques and build their own sketchbook of original artwork.",
+    "leader": "Ms Pixie",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Basketball Club",
+    "description": "Get ready to dribble, shoot, pass and score! Our Basketball Club gives students the chance to develop their basketball skills through fun, active and engaging games. Students will build confidence, coordination, teamwork and sportsmanship while learning the fundamentals of the game in a supportive environment. Whether they are new to basketball or already love the sport, everyone is welcome to play, improve and have fun!",
+    "leader": "Mr Kevin",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Football Club",
+    "description": "Join our Football Club and develop key skills through fun, active sessions. We will focus on dribbling, passing, shooting and teamwork in a positive and engaging environment. Come and enjoy playing the game, improving your confidence and working together as a team.",
+    "leader": "Mr Jordan",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     1,
+     2,
+     3
+    ],
+    "slots": []
+   },
+   {
+    "title": "Yoga Club",
+    "description": "Yoga Club is a calm and welcoming space to relax, stretch and unwind after a busy day at school. Together, we will follow fun yoga tutorials and practise a variety of poses, stretches and breathing exercises. Whether you have tried yoga before or are completely new to it, everyone is welcome. Through yoga, children will develop flexibility, balance, focus and body awareness while enjoying a peaceful and positive atmosphere.",
+    "leader": "Ms Amy",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 1,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Cartoon Drawing Club",
+    "description": "This club focuses on learning to draw your favourite cartoon characters step by step and creating your own cartoon characters, including their faces, expressions, outfits and personalities. Students will experiment with different drawing and colouring techniques, learn how to draw different emotions and facial expressions and develop drawing skills, creativity and confidence. Suitable for all abilities, no previous drawing experience is needed.",
+    "leader": "Ms Amber",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Chess Club",
+    "description": "Do you enjoy solving tricky puzzles or testing your brain in a game of strategy? Chess Club develops strategic thinking, problem-solving skills, patience and focus. Students will learn opening and endgame techniques, tackle challenges and find creative solutions while learning to plan their moves ahead. Whether you're a complete beginner or an experienced player, Chess Club is a place to challenge yourself, make friends and have fun.",
+    "leader": "Mr Owen",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "FS Childcare",
+    "description": "FS Childcare is a calm, happy space at the end of the day. Children will be supervised and kept busy with songs, games and simple activities while they enjoy a relaxed end to their school day.",
+    "leader": "Ms Pat",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     -1,
+     0
+    ],
+    "slots": []
+   },
+   {
+    "title": "Lego Club",
+    "description": "Lego Club will provide an opportunity for children to develop fine motor skills by manipulating bricks, developing imagination and creativity through design and construction and pattern recognition skills. Children will work both independently and collaboratively to build themed projects each week. Lego Club will be fun and rewarding for all.",
+    "leader": "Mr Richard",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Manga Club",
+    "description": "Are you a fan of Pokémon, JJK, KnY, Studio Ghibli or graphic novels? Do you love to draw, read and chat about your favourite characters? Students will learn to sketch manga eyes, hair and action poses, share favourite manga books and enjoy clips of anime series and movies together. No professional drawing skills are needed, just bring your imagination and your favourite characters!",
+    "leader": "Mr James",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Scratch Club",
+    "description": "This club is all about building confidence in computing and learning to think like a coder. Learners will explore the basics of coding through fun, hands-on activities, creating animations, interactive stories and even their own games using Scratch. Through playful challenges and game design, students will develop problem-solving skills, logical thinking and creativity while gaining a solid foundation in programming.",
+    "leader": "Mr Caleb",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Ball Sports Club (Netball, Cricket and Badminton)",
+    "description": "Students won't be limited to just one sport. Instead, they'll enjoy a rotation of ball games including netball, cricket and badminton. The goal is to give students a chance to explore different skills, strategies and styles of play while keeping activities fresh and exciting. Through the different sports, students will experience teamwork, strategy, skill, patience, focus and cooperation in an exciting, competitive setting.",
+    "leader": "Mr Ethan",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Table Tennis Club",
+    "description": "Take your table tennis game to the next level! Students will develop their technique, footwork, serving, rallying and tactical awareness through structured practice and competitive games. Whether you are a beginner or already experienced, this club is a great opportunity to improve your skills and challenge yourself.",
+    "leader": "Mr Kevin",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Upper Primary Swimming Club",
+    "description": "The Greenacre Swimming Team is an after-school extracurricular activity designed for strong and confident swimmers who want to further develop their skills in a structured, team-oriented environment. Participants will join us every Tuesday to improve endurance, technique, speed and overall performance while learning advanced strokes and competitive strategies. The programme encourages discipline, teamwork, sportsmanship and resilience.",
+    "leader": "Mr. Chris S",
+    "price": "300 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "Thermo Mosaic Club",
+    "description": "Students will create images using beads, from simple designs to more complex compositions like still life and landscapes, with the option to develop their own ideas. The club supports fine motor skills, concentration, patience and creativity.",
+    "leader": "Ms Tatiana",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 2,
+    "years": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Creative Writing and Novel Writing Club",
+    "description": "A creative writing club for students who love stories and imagination. Students will explore short stories, novel writing, character creation, world-building, dialogue, plot development and different genres while developing their own original ideas. Through fun writing challenges, prompts and collaborative activities, students will learn how to turn an idea into an engaging story and develop their individual writing style. This ECA gives young writers the space to create, experiment and bring their stories to life.",
+    "leader": "Ms Pixie",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "FS Childcare",
+    "description": "FS Childcare is a calm, happy space at the end of the day. Children will be supervised and kept busy with songs, games and simple activities while they enjoy a relaxed end to their school day.",
+    "leader": "Ms Pat",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     -1,
+     0
+    ],
+    "slots": []
+   },
+   {
+    "title": "Gardening Club",
+    "description": "Gardening Club is a fun, hands-on place to discover the world of plants and nature. Students will learn how to plant seeds, grow vegetables and flowers, water and care for plants and help look after our school garden. We will also learn about composting, recycling food waste and simple ways to protect our environment. Students will have the chance to get creative, work together and learn how plants grow in the warm tropical climate of Koh Samui.",
+    "leader": "Mr Richard",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "ICT Canva",
+    "description": "Take your presentation skills to the next level with Canva",
+    "leader": "Mr Josh",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Just Dance Movement Club",
+    "description": "This club is all about having fun, moving our bodies and learning new dance routines together. Students will dance to fun and exciting songs, learn simple routines step by step by following Just Dance videos, play movement games to help with rhythm and teamwork and create their own short dances in groups. Students will also perform what they've learned to each other at the end of the term.",
+    "leader": "Ms Santana",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Music Club",
+    "description": "This club focuses on helping students develop a strong foundation in music. Students will learn to read international music notes, understand rhythm and correct beat, play basic musical instruments and build confidence and creativity through music. Students will learn the basics of music theory and gain hands-on experience playing instruments in a fun and supportive environment.",
+    "leader": "Ms Eh Nyaw",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Basketball Club",
+    "description": "Take your game to the next level! Students will develop their basketball skills through focused drills, competitive games and exciting challenges. The club will build ball-handling, shooting, passing, defensive skills and game awareness while developing teamwork, confidence and sportsmanship. A great opportunity for students of all abilities to challenge themselves, improve their game and enjoy basketball.",
+    "leader": "Mr Kevin",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Football Club",
+    "description": "Join our Football Club and develop key skills through fun, active sessions. We will focus on dribbling, passing, shooting and teamwork in a positive and engaging environment. Come and enjoy playing the game, improving your confidence and working together as a team.",
+    "leader": "Mr Jordan",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Lower Primary Swimming Club",
+    "description": "The Greenacre Swimming Team is an after-school extracurricular activity designed for strong and confident swimmers who want to further develop their skills in a structured, team-oriented environment. Participants will join us every Wednesday to improve endurance, technique, speed and overall performance while learning advanced strokes and competitive strategies. The programme encourages discipline, teamwork, sportsmanship and resilience.",
+    "leader": "Mr. Chris S",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     1,
+     2,
+     3
+    ],
+    "slots": []
+   },
+   {
+    "title": "Traditional Thai String Art",
+    "description": "In this club, students will learn how to create beautiful and unique designs using coloured yarn, threads, pins and simple geometric patterns. By connecting lines in different directions, students can transform simple shapes into curves, flowers, geometric designs and creative works of art. Through hands-on activities, participants will develop their creativity, concentration, patience, problem-solving skills and understanding of basic geometry. Students will also have the opportunity to experiment with different colours and designs to create their own unique pieces.",
+    "leader": "Ms Milk",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Velvet Wire Flower Club",
+    "description": "Velvet Wire Flower Club is a creative space where students learn how to design and craft beautiful flowers using velvet wire. Students will explore different techniques to shape, bend and combine colours to create unique floral art pieces. This club helps develop creativity, fine motor skills and imagination while having fun with hands-on activities.",
+    "leader": "Ms Piaew",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Young Artists Club",
+    "description": "Students will explore drawing and painting inspired by real artists, with a focus on creativity, experimentation and confidence. Children will work with poster paint, acrylics and canvas, learning how artists use colour, texture and different techniques. Sessions will include both guided activities and student-led creative work, allowing children to express their own ideas in a relaxed and supportive environment. The club is suitable for all abilities, encouraging enjoyment of art rather than perfection.",
+    "leader": "Ms Tatiana",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 3,
+    "years": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "slots": []
+   },
+   {
+    "title": "Art Studio Club",
+    "description": "A studio space for students to explore various materials, refine drawing and painting techniques and learn how to use references effectively. Art Studio encourages independence, experimentation and the growth of each student's unique artistic voice.",
+    "leader": "Ms Tatiana",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Diamond Art Club",
+    "description": "Diamond Art Club is a creative and relaxing space where students can create beautiful, sparkling pieces of artwork. Using colourful diamond gems, members will carefully follow designs and place each piece to bring their pictures to life. Whether you are already a keen crafter or trying diamond art for the first time, everyone is welcome. The activity develops patience, concentration, creativity and fine motor skills while providing a calm and mindful activity after a busy day at school.",
+    "leader": "Ms Amy",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "FS Childcare",
+    "description": "FS Childcare is a calm, happy space at the end of the day. Children will be supervised and kept busy with songs, games and simple activities while they enjoy a relaxed end to their school day.",
+    "leader": "Ms Pat",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     -1,
+     0
+    ],
+    "slots": []
+   },
+   {
+    "title": "Gardening Club",
+    "description": "Gardening Club is a hands-on space to grow plants, learn about tropical gardening and care for our school environment. Members will plant seeds, nurture vegetables and flowers, compost food waste and explore sustainable growing techniques suited to Koh Samui's climate. Together, we will develop practical skills, teamwork, patience and respect for nature while enjoying fresh air, creativity and the satisfaction of watching our garden flourish.",
+    "leader": "Mr Richard",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Mindful Colouring and Doodles Club",
+    "description": "This is a relaxed creative club involving colouring, drawing, doodling and simple art challenges. Students can enjoy exploring these activities in a calm and creative environment, with opportunities to try different ideas and enjoy making their own artwork.",
+    "leader": "Ms Santana",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Boys' Football Club",
+    "description": "Join our Football Club and develop key skills through fun, active sessions. We will focus on dribbling, passing, shooting and teamwork in a positive and engaging environment. Come and enjoy playing the game, improving your confidence and working together as a team.",
+    "leader": "Mr Jordan",
+    "price": "150 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Rugby Club",
+    "description": "Join our Rugby Club and develop key skills through fun, active sessions. We will focus on passing, movement, teamwork and game play in a supportive and engaging environment. Come and discover the fun and value of learning the great sport of rugby.",
+    "leader": "Mr. Chris R",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Secondary Swimming Club",
+    "description": "The Greenacre Swimming Team is an after-school extracurricular activity designed for strong and confident swimmers who want to further develop their skills in a structured, team-oriented environment. Participants will join us every Thursday to improve endurance, technique, speed and overall performance while learning advanced strokes and competitive strategies. The programme encourages discipline, teamwork, sportsmanship and resilience.",
+    "leader": "Mr. Chris S",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   },
+   {
+    "title": "Sport - Table Tennis Club",
+    "description": "Get active, have fun and develop your table tennis skills! Students will learn the basics of serving, rallying, footwork and game play through fun activities and friendly challenges. A great club for building coordination, confidence and quick reactions while enjoying a fast-paced sport.",
+    "leader": "Mr Kevin",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "slots": []
+   },
+   {
+    "title": "Upcycling Thai Accessories",
+    "description": "In this club, students will have the opportunity to transform recycled and everyday materials into beautiful and unique Thai-inspired accessories. Through fun and creative activities, participants will learn basic design and crafting skills while exploring traditional Thai elements and discovering new ways to give unused materials a second life. Outstanding designs may also have the opportunity to be submitted to competitions and creative events held on Koh Samui, giving students a chance to showcase their creativity and develop their skills.",
+    "leader": "Ms Piaew",
+    "price": "250 THB",
+    "category": null,
+    "weekday": 4,
+    "years": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "slots": []
+   }
+  ]
+ },
+ "lunch_menu": {
+  "name": "Lunch Menu 2026/27",
+  "note": "Our salad bar includes lettuce, cucumber, tomatoes, red cabbage, carrots and corn. Hummus is available daily and is served with carrot sticks, celery, cucumber and bell peppers.",
+  "weeks": [
+   {
+    "week": 1,
+    "days": [
+     {
+      "weekday": 1,
+      "main": "Baked macaroni and cheese, vegetable and chicken egg-fried rice, served with vegetables and clear soup",
+      "vegetarian": "Baked macaroni and cheese, vegetable and egg-fried rice, served with vegetables and clear soup"
+     },
+     {
+      "weekday": 2,
+      "main": "Hainanese chicken served with rice (Khao Man Kai) and vegetable soup",
+      "vegetarian": "Hainanese rice and vegetable soup, served with Indian tofu and vegetable curry"
+     },
+     {
+      "weekday": 3,
+      "main": "Chicken with basil leaves and rice (Kra Prao Kai), served with stir-fried mixed vegetables. Spicy and non-spicy options are served separately.",
+      "vegetarian": "Tofu with basil leaves and stir-fried mixed vegetables, served with rice"
+     },
+     {
+      "weekday": 4,
+      "main": "Chicken spaghetti bolognese with crusty baguette bread and vegetables",
+      "vegetarian": "Vegetarian spaghetti bolognese with crusty baguette bread"
+     },
+     {
+      "weekday": 5,
+      "main": "Roasted chicken, sticky rice and som tam (papaya salad)",
+      "vegetarian": "Oven-baked vegetable spring rolls, sticky rice and som tam (papaya salad)"
+     }
+    ]
+   },
+   {
+    "week": 2,
+    "days": [
+     {
+      "weekday": 1,
+      "main": "Creamy smoked chicken penne pasta and rice, served with vegetables and clear soup",
+      "vegetarian": "Creamy mushroom and onion penne pasta and rice, served with vegetables and clear soup"
+     },
+     {
+      "weekday": 2,
+      "main": "Chicken massaman curry with rice",
+      "vegetarian": "Vegetable massaman curry with rice"
+     },
+     {
+      "weekday": 3,
+      "main": "Stir-fried egg noodles with chicken, egg and vegetables, served with rice and clear potato, onion and carrot soup",
+      "vegetarian": "Stir-fried egg noodles with vegetables, served with rice and clear potato, onion and carrot soup"
+     },
+     {
+      "weekday": 4,
+      "main": "Stir-fried chicken with garlic and pepper, served with rice and stir-fried mixed vegetables",
+      "vegetarian": "Stir-fried tofu with garlic and pepper, served with rice and stir-fried mixed vegetables"
+     },
+     {
+      "weekday": 5,
+      "main": "Roasted chicken with roasted potatoes, broccoli, cauliflower, carrots and gravy",
+      "vegetarian": "Roasted potatoes with tofu, broccoli, cauliflower, carrots and vegetable gravy"
+     }
+    ]
+   }
+  ],
+  "updated_at": "2026-11-27T11:08:26Z"
+ },
+ "team": {
+  "sections": [
+   "Leadership",
+   "Early Years & Primary Teachers",
+   "Secondary Teachers",
+   "Whole-School Teachers",
+   "Thai Language Teachers",
+   "Teaching Assistants",
+   "Administration & Support"
+  ],
+  "people": [
+   {
+    "key": "dara",
+    "name": "Mr Dara",
+    "order": 1,
+    "section": "Leadership",
+    "job_title": "Head of School",
+    "photo_url": "https://greensims.pages.dev/staff/team-dara.webp"
+   },
+   {
+    "key": "mark",
+    "name": "Mr Mark",
+    "order": 2,
+    "section": "Leadership",
+    "job_title": "Head of Primary",
+    "photo_url": "https://greensims.pages.dev/staff/team-mark.webp"
+   },
+   {
+    "key": "tip",
+    "name": "Ms Tip",
+    "order": 3,
+    "section": "Leadership",
+    "job_title": "Administration Manager",
+    "photo_url": "https://greensims.pages.dev/staff/team-tip.webp"
+   },
+   {
+    "key": "vanessa",
+    "name": "Ms Vanessa",
+    "order": 1,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Nursery (FS1) Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-vanessa.webp"
+   },
+   {
+    "key": "chloe",
+    "name": "Ms Chloe",
+    "order": 2,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Reception (FS2) Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-chloe.webp"
+   },
+   {
+    "key": "amber",
+    "name": "Ms Amber",
+    "order": 3,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 1A Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-amber.webp"
+   },
+   {
+    "key": "nadia",
+    "name": "Ms Nadia",
+    "order": 4,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 1B Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-nadia.webp"
+   },
+   {
+    "key": "amy",
+    "name": "Ms Amy",
+    "order": 5,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 2 Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-amy.webp"
+   },
+   {
+    "key": "santana",
+    "name": "Ms Santana",
+    "order": 6,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 3A Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-santana.webp"
+   },
+   {
+    "key": "james",
+    "name": "Mr James",
+    "order": 7,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 3B Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-james.webp"
+   },
+   {
+    "key": "jordan",
+    "name": "Mr Jordan",
+    "order": 8,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 4 Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-jordan.webp"
+   },
+   {
+    "key": "ethan",
+    "name": "Mr Ethan",
+    "order": 9,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 5 Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-ethan.webp"
+   },
+   {
+    "key": "caleb",
+    "name": "Mr Caleb",
+    "order": 10,
+    "section": "Early Years & Primary Teachers",
+    "job_title": "Year 6 Class Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-caleb.webp"
+   },
+   {
+    "key": "pixie",
+    "name": "Ms Pixie",
+    "order": 1,
+    "section": "Secondary Teachers",
+    "job_title": "KS3 English Teacher and SENCO",
+    "photo_url": "https://greensims.pages.dev/staff/team-pixie.webp"
+   },
+   {
+    "key": "rachel",
+    "name": "Ms Rachel",
+    "order": 2,
+    "section": "Secondary Teachers",
+    "job_title": "KS4 English Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-rachel.webp"
+   },
+   {
+    "key": "hannah",
+    "name": "Ms Hannah",
+    "order": 3,
+    "section": "Secondary Teachers",
+    "job_title": "Secondary Humanities Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-hannah.webp"
+   },
+   {
+    "key": "ellis",
+    "name": "Ms Ellis",
+    "order": 4,
+    "section": "Secondary Teachers",
+    "job_title": "Secondary Science Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-ellis.webp"
+   },
+   {
+    "key": "owen",
+    "name": "Mr Owen",
+    "order": 5,
+    "section": "Secondary Teachers",
+    "job_title": "Secondary Maths Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-owen.webp"
+   },
+   {
+    "key": "kevin",
+    "name": "Mr Kevin",
+    "order": 1,
+    "section": "Whole-School Teachers",
+    "job_title": "Sports & Swimming Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-kevin.webp"
+   },
+   {
+    "key": "tatiana",
+    "name": "Ms Tatiana",
+    "order": 2,
+    "section": "Whole-School Teachers",
+    "job_title": "Art & Graphic Design Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-tatiana.webp"
+   },
+   {
+    "key": "richard",
+    "name": "Mr Richard",
+    "order": 3,
+    "section": "Whole-School Teachers",
+    "job_title": "Environmental Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-richard.webp"
+   },
+   {
+    "key": "eh-nyaw",
+    "name": "Ms Eh Nyaw",
+    "order": 4,
+    "section": "Whole-School Teachers",
+    "job_title": "Performing Arts & Music Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-eh-nyaw.webp"
+   },
+   {
+    "key": "jassy",
+    "name": "Ms Jassy",
+    "order": 5,
+    "section": "Whole-School Teachers",
+    "job_title": "EAL & Examinations Officer",
+    "photo_url": "https://greensims.pages.dev/staff/team-jassy.webp"
+   },
+   {
+    "key": "josh",
+    "name": "Mr Josh",
+    "order": 6,
+    "section": "Whole-School Teachers",
+    "job_title": "ICT Teacher & EAL Support",
+    "photo_url": "https://greensims.pages.dev/staff/team-josh.webp"
+   },
+   {
+    "key": "piaew",
+    "name": "Ms Piaew",
+    "order": 1,
+    "section": "Thai Language Teachers",
+    "job_title": "Thai Language Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-piaew.webp"
+   },
+   {
+    "key": "milk",
+    "name": "Ms Milk",
+    "order": 2,
+    "section": "Thai Language Teachers",
+    "job_title": "Thai Language Teacher",
+    "photo_url": "https://greensims.pages.dev/staff/team-milk.webp"
+   },
+   {
+    "key": "ann",
+    "name": "Ms Ann",
+    "order": 1,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-ann.webp"
+   },
+   {
+    "key": "vicky",
+    "name": "Ms Vicky",
+    "order": 2,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-vicky.webp"
+   },
+   {
+    "key": "cherry",
+    "name": "Ms Cherry",
+    "order": 3,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-cherry.webp"
+   },
+   {
+    "key": "jen",
+    "name": "Ms Jen",
+    "order": 4,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-jen.webp"
+   },
+   {
+    "key": "pat",
+    "name": "Ms Pat",
+    "order": 5,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-pat.webp"
+   },
+   {
+    "key": "fon-ta",
+    "name": "Ms Fon",
+    "order": 6,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-fon-ta.webp"
+   },
+   {
+    "key": "aom",
+    "name": "Ms Aom",
+    "order": 7,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-aom.webp"
+   },
+   {
+    "key": "milky",
+    "name": "Ms Milky",
+    "order": 8,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-milky.webp"
+   },
+   {
+    "key": "ting",
+    "name": "Mr Augustine",
+    "order": 9,
+    "section": "Teaching Assistants",
+    "job_title": "PE Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-ting.webp"
+   },
+   {
+    "key": "minda",
+    "name": "Ms Minda",
+    "order": 10,
+    "section": "Teaching Assistants",
+    "job_title": "Teaching Assistant",
+    "photo_url": "https://greensims.pages.dev/staff/team-minda.webp"
+   },
+   {
+    "key": "lorie",
+    "name": "Ms Lorie",
+    "order": 1,
+    "section": "Administration & Support",
+    "job_title": "School Nurse & Wellbeing",
+    "photo_url": "https://greensims.pages.dev/staff/team-lorie.webp"
+   },
+   {
+    "key": "jeab",
+    "name": "Ms Jeab",
+    "order": 2,
+    "section": "Administration & Support",
+    "job_title": "Administrative Officer",
+    "photo_url": "https://greensims.pages.dev/staff/team-jeab.webp"
+   },
+   {
+    "key": "shirley",
+    "name": "Ms Shirley",
+    "order": 3,
+    "section": "Administration & Support",
+    "job_title": "Admission Officer",
+    "photo_url": "https://greensims.pages.dev/staff/team-shirley.webp"
+   },
+   {
+    "key": "tiew",
+    "name": "Ms Tiew",
+    "order": 4,
+    "section": "Administration & Support",
+    "job_title": "Visa Officer",
+    "photo_url": "https://greensims.pages.dev/staff/team-tiew.webp"
+   },
+   {
+    "key": "sunny",
+    "name": "Ms Sunny",
+    "order": 5,
+    "section": "Administration & Support",
+    "job_title": "Finance Officer",
+    "photo_url": "https://greensims.pages.dev/staff/team-sunny.webp"
+   },
+   {
+    "key": "honey",
+    "name": "Ms Honey",
+    "order": 6,
+    "section": "Administration & Support",
+    "job_title": "Finance Officer",
+    "photo_url": "https://greensims.pages.dev/staff/team-honey.webp"
+   },
+   {
+    "key": "krung",
+    "name": "Mr Krung",
+    "order": 7,
+    "section": "Administration & Support",
+    "job_title": "Facilities Manager",
+    "photo_url": "https://greensims.pages.dev/staff/team-krung.webp"
+   }
+  ],
+  "updated_at": "2026-12-06T08:37:48Z"
+ },
+ "calendar": {
+  "years": [
+   {
+    "label": "2026-27",
+    "starts_on": "2026-08-01",
+    "ends_on": "2027-08-01",
+    "terms": [
+     {
+      "label": "Term 1",
+      "first_day": "2026-08-31",
+      "last_day": "2026-12-18",
+      "half_term": {
+       "first_day": "2026-10-19",
+       "last_day": "2026-10-23"
+      }
+     },
+     {
+      "label": "Term 2",
+      "first_day": "2027-01-11",
+      "last_day": "2027-04-09",
+      "half_term": {
+       "first_day": "2027-02-22",
+       "last_day": "2027-02-26"
+      }
+     },
+     {
+      "label": "Term 3",
+      "first_day": "2027-04-26",
+      "last_day": "2027-07-16",
+      "half_term": {
+       "first_day": "2027-06-07",
+       "last_day": "2027-06-11"
+      }
+     }
+    ],
+    "dates": [
+     {
+      "kind": "holiday",
+      "title": "School holiday",
+      "first_day": "2026-08-03",
+      "last_day": "2026-08-25"
+     },
+     {
+      "kind": "inset",
+      "title": "INSET day: no school for students",
+      "first_day": "2026-08-26",
+      "last_day": "2026-08-28"
+     },
+     {
+      "kind": "public-holiday",
+      "title": "Public holiday: no school",
+      "first_day": "2026-10-13",
+      "last_day": "2026-10-13"
+     },
+     {
+      "kind": "some-years",
+      "title": "Only FS and Year 11 in school",
+      "first_day": "2026-11-06",
+      "last_day": "2026-11-06"
+     },
+     {
+      "kind": "closure",
+      "title": "School closed",
+      "first_day": "2026-11-30",
+      "last_day": "2026-11-30"
+     },
+     {
+      "kind": "public-holiday",
+      "title": "Public holiday: no school",
+      "first_day": "2026-12-07",
+      "last_day": "2026-12-07"
+     },
+     {
+      "kind": "holiday",
+      "title": "School holiday",
+      "first_day": "2026-12-21",
+      "last_day": "2027-01-07"
+     },
+     {
+      "kind": "inset",
+      "title": "INSET day: no school for students",
+      "first_day": "2027-01-08",
+      "last_day": "2027-01-08"
+     },
+     {
+      "kind": "holiday",
+      "title": "School holiday",
+      "first_day": "2027-04-12",
+      "last_day": "2027-04-23"
+     },
+     {
+      "kind": "public-holiday",
+      "title": "Public holiday: no school",
+      "first_day": "2027-06-03",
+      "last_day": "2027-06-03"
+     },
+     {
+      "kind": "holiday",
+      "title": "School holiday",
+      "first_day": "2027-07-19",
+      "last_day": "2027-07-30"
+     }
+    ]
+   }
+  ],
+  "updated_at": "2026-11-30T01:19:23Z"
+ },
+ "_note": "Copy of the GreenSIMS website feed (feed_version 1) as on 10 Dec 2026, for testing; slots left out. Public website information only."
+}
