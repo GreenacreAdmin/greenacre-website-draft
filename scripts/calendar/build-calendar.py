@@ -84,13 +84,10 @@ TEMPLATE = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 body{margin:0;width:210mm;height:297mm;padding:48px 0 44px 32px;font-family:Comfortaa,sans-serif;color:#1f2a22;display:flex;flex-direction:column}
-/* Logo as in the Greenacre style guide: side by side with motto, top left, about 10 cm wide,
-   empty strip under the crest cropped (16%), thin #D5DDD3 line under it. */
-header{width:730px}
-.logo{width:10cm;height:calc(10cm * 353 / 2044 * .84);overflow:hidden;padding-bottom:0}
-.logo img{width:100%;display:block}
-.rule{height:1px;background:#D5DDD3;margin-top:6px}
-h1{margin:22px 0 0;font-size:21pt;line-height:1.2;color:#244F35}
+/* Logo from the Greenacre style guide: 'Stacked with motto', centred, used exactly as supplied. */
+header{width:730px;text-align:center}
+header img{width:420px;display:block;margin:0 auto}
+h1{margin:8px 0 0;font-size:21pt;line-height:1.2;color:#244F35}
 /* Grid sizes are even whole CSS pixels so every 1px line sits on the same grid and shows at one even weight. */
 main{display:grid;grid-template-columns:repeat(3,225px);column-gap:27px;row-gap:19px;margin-top:16px;align-content:start}
 table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:9pt;text-align:center}
@@ -112,8 +109,8 @@ footer ul{display:flex;justify-content:center;gap:9mm;margin:0;padding:0;list-st
 footer li{display:flex;align-items:center;gap:2mm}
 footer i{width:18px;height:18px;border:1px solid #7d827d}
 </style></head><body>
-<header><div class="logo"><img src="../../assets/images/brand/logo-side-by-side-motto.png" alt="Greenacre International School. Growing together, Learning together, Working together"></div>
-<div class="rule"></div><h1>{{TITLE}}</h1></header>
+<header><img src="../../assets/images/brand/logo-stacked-motto.png" alt="Greenacre International School. Growing together, Learning together, Working together">
+<h1>{{TITLE}}</h1></header>
 <main>{{MONTHS}}</main>
 <footer><ul>{{KEY}}</ul></footer>
 </body></html>
