@@ -84,16 +84,16 @@ TEMPLATE = '''<!doctype html><html lang="en"><head><meta charset="utf-8">
 @font-face{font-family:Lexend;font-weight:700;src:url(fonts/lexend-latin-700-normal.woff2)}
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
-body{margin:0;width:210mm;height:297mm;padding:48px 0 44px 32px;font-family:Comfortaa,sans-serif;color:#1f2a22;display:flex;flex-direction:column}
+body{margin:0;width:210mm;height:297mm;padding:48px 0 70px 44px;font-family:Comfortaa,sans-serif;color:#1f2a22;display:flex;flex-direction:column}
 /* Header as in the Greenacre style guide: 'Side by side with motto' logo top left, about 10 cm wide,
    empty strip under the crest cropped (16%), thin #D5DDD3 line under it; title 22 pt bold Lexend, Greenacre Green. */
-header{width:730px}
+header{width:705px}
 .logo{width:10cm;height:calc(10cm * 353 / 2044 * .84);overflow:hidden}
 .logo img{width:100%;display:block}
 .rule{height:1px;background:#D5DDD3;margin-top:6px}
 h1{margin:6px 0 0 9px;font-family:Lexend,sans-serif;font-weight:700;font-size:22pt;line-height:1.2;color:#244F35}
 /* Grid sizes are even whole CSS pixels so every 1px line sits on the same grid and shows at one even weight. */
-main{display:grid;grid-template-columns:repeat(3,225px);column-gap:27px;row-gap:19px;margin-top:16px;align-content:start}
+main{display:grid;grid-template-columns:repeat(3,225px);column-gap:15px;row-gap:19px;margin-top:30px;align-content:start}
 table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:9pt;text-align:center}
 caption{height:26px;line-height:20px;padding:0;font-size:10.5pt;white-space:nowrap}
 caption span{margin-left:1.5mm;font-size:8pt;font-weight:700;color:#2f6b2a}
@@ -108,7 +108,7 @@ th.weekend{background:#f9cfa5}
 .teacher-training{background:#b6d7a8;font-weight:700}
 .first-day{background:#ffe14a;font-weight:700}
 tr.spare td{border:0;background:none}
-footer{margin-top:auto;width:730px}
+footer{margin-top:auto;width:705px}
 footer ul{display:flex;justify-content:center;gap:9mm;margin:0;padding:0;list-style:none;font-size:9pt}
 footer li{display:flex;align-items:center;gap:2mm}
 footer i{width:18px;height:18px;border:1px solid #7d827d}
