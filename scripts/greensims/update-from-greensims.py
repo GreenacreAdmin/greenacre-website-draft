@@ -70,7 +70,7 @@ def fetch():
 
 
 def load_state():
-    return json.loads(STATE.read_text()) if STATE.exists() else {'failed_runs': 0, 'last_success': None}
+    return json.loads(STATE.read_text()) if STATE.exists() else {'failed_runs': 0}
 
 
 def save_state(state):
@@ -552,7 +552,7 @@ def main():
         except Exception as e:  # one broken part never stops the others
             problems.append(f'{name}: {e}')
     if not args.feed:
-        state.update(failed_runs=0, last_success=feed.get('generated_at'))
+        state = {'failed_runs': 0}  # only failures are recorded, so a normal evening changes nothing
         save_state(state)
     report = '\n'.join(['Changes:'] + [f'- {n}' for n in notes or ['none']] + (['Problems:'] + [f'- {p}' for p in problems] if problems else []))
     print(report)
