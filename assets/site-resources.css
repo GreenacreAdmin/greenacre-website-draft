@@ -28,3 +28,8 @@
 .pdf-zoom__scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px 24px}
 .pdf-zoom__page{display:block;height:auto;max-width:none;background:#fff}
 .pdf-zoom-open,.pdf-zoom-open body{overflow:hidden}
+
+/* Hero link line on the School Calendar page: own line, white, clearly clickable. */
+.page-hero p.hero-link{margin-top:6px;position:relative;z-index:1}
+.page-hero p.hero-link a{color:#fff!important;font-weight:700;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px;text-decoration-color:#fff!important}
+.page-hero p.hero-link a:hover,.page-hero p.hero-link a:focus-visible{color:#fff!important;text-decoration-color:var(--orange)!important}
