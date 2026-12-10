@@ -1,0 +1,85 @@
+name: Update website from GreenSIMS
+
+# Every evening at 19:00 Bangkok (after GreenSIMS's 18:00 release) this reads the
+# GreenSIMS website feed and updates the clubs, lunch menu, Our Team and calendar
+# pages, then publishes them. GreenSIMS is the only place to change these:
+# edits made here by hand are replaced the next evening. Fees and vacancies are
+# not part of this and stay manual.
+#
+# Nothing is published from a part of the feed that is missing, empty or looks
+# wrong; that page stays as it was. If anything needs a person, the run fails
+# and opens an issue, and GitHub emails the repository owner.
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/greensims-feed.yml"
+      - "scripts/greensims/**"
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+concurrency:
+  group: greensims-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow (resizes new staff photos)
+        run: python3 -m pip install --quiet pillow
+
+      # Pull requests only test the script on the saved sample feed: no network, nothing published.
+      - name: Test on the sample feed
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 scripts/greensims/update-from-greensims.py --feed scripts/greensims/test/sample-feed.json --no-photos --no-pdf --today 2026-12-10
+          python3 scripts/update-search-metadata.py
+          python3 scripts/check-site.py
+          git diff --stat
+
+      - name: Read GreenSIMS and update pages
+        id: update
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: python3 scripts/greensims/update-from-greensims.py 2>&1 | tee update.txt; exit ${PIPESTATUS[0]}
+
+      - name: Check and publish
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "No changes."; exit 0; fi
+          python3 scripts/update-search-metadata.py
+          python3 scripts/update-search-metadata.py --check
+          python3 scripts/check-site.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A eca documents parent-information our-school assets scripts sitemap.xml
+          git commit -m "Update from GreenSIMS ($(TZ=Asia/Bangkok date +'%d %b %Y'))" -m "$(cat update.txt)"
+          git push
+          # Ask GitHub Pages to publish (a push from this workflow may not start a build by itself).
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Open an issue (emails the owner)
+        if: github.event_name != 'pull_request' && steps.update.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Tonight's update from GreenSIMS needs a look. Pages not mentioned below were updated or unchanged as normal; anything listed under Problems was kept as it was."
+            echo
+            echo '```'
+            cat update.txt
+            echo '```'
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > body.md
+          gh issue create --repo "${{ github.repository }}" --title "GreenSIMS website update needs a look ($(date -u +%d\ %b\ %Y))" --body-file body.md --assignee GreenacreAdmin || gh issue create --repo "${{ github.repository }}" --title "GreenSIMS website update needs a look" --body-file body.md
+          exit 1

@@ -186,11 +186,11 @@ Before requesting approval, confirm:
 
 After deployment, inspect the actual GitHub Pages URL and the affected nested page before considering the update complete.
 
-## 11. Fixed term clubs catalogue
+## 11. Term clubs catalogue
 
-`eca/index.html` contains the manually maintained 2026–27 Term 1 club catalogue, captured on 5 October 2026. It has no Apps Script iframe, document fetch or automatic refresh. Edit the club details directly in that HTML when a change is approved. Preserve each club’s day, fee, teacher and description, and update its comma-separated `data-years` values when eligibility changes. `fs1` and `fs2` represent Foundation Stage; numeric values represent individual years.
+`eca/index.html` is rebuilt every evening from GreenSIMS (see "Pages updated from GreenSIMS" below): the club list, day counts and the term label ("2026-27 Term 1 Clubs") follow the newest clubs term in GreenSIMS. Change clubs in GreenSIMS, not in this HTML. Each club's activity colour comes from `scripts/greensims/club-activities.json` (club name to `care`, `thai`, `sport`, `music`, `nature`, `arts` or `thinking`); a club not listed there gets a colour guessed from its name, and the evening run says so.
 
-`assets/term-clubs.js` only filters the existing HTML by year and day. Native `details` elements make descriptions available without JavaScript. Keep the term label, Friday collection information and the link from `learning/clubs-ecas/index.html` consistent when preparing a new term. Do not reintroduce automatic document synchronisation. The source omitted Wednesday’s FS Childcare teacher; the user confirmed Ms. Pat. The "Sign up for clubs" form button was removed on 5 October 2026 at the user's request; families are directed to email the school office for registration help.
+`assets/term-clubs.js` only filters the existing HTML by year, day and activity. Native `details` elements make descriptions available without JavaScript. The Friday collection note and the link from `learning/clubs-ecas/index.html` stay as they are.
 
 ## 12. Secondary family resources
 
@@ -204,7 +204,7 @@ The School Fees page (`documents/fees/`) and School Calendar page (`documents/ca
 
 ## School calendar PDF
 
-`assets/documents/calendar-2026-27.pdf` is built from `scripts/calendar/calendar-2026-27.json` (months, terms and coloured dates). To change a date or make next year's calendar, copy or edit that file, then run `python3 scripts/calendar/build-calendar.py scripts/calendar/<file>.json` with Google Chrome installed, and update the PDF's sha256 and bytes in `assets/documents/originals.json`. The crest comes from `assets/images/greenacre-logo.png`; the Comfortaa font files are in `scripts/calendar/fonts/` (SIL Open Font Licence).
+The calendar dates now come from GreenSIMS every evening (see below): do not edit the dates file by hand. `assets/documents/calendar-2026-27.pdf` is built from `scripts/calendar/calendar-2026-27.json` (months, terms and coloured dates). To change a date or make next year's calendar, copy or edit that file, then run `python3 scripts/calendar/build-calendar.py scripts/calendar/<file>.json` with Google Chrome installed, and update the PDF's sha256 and bytes in `assets/documents/originals.json`. The crest comes from `assets/images/greenacre-logo.png`; the Comfortaa font files are in `scripts/calendar/fonts/` (SIL Open Font Licence).
 
 ## Job vacancies (George, 18 November 2026)
 
@@ -217,3 +217,13 @@ This is the agreed layout for every future job. Do not redesign it per job.
 - Keep wording close to George's posting; list any wording changes for him. No em or en dashes on the site.
 
 To remove a filled job: delete its card, its `work-with-us/<job-name>/` folder, its PDF and its `originals.json` entry, then run the checks (`update-search-metadata.py` also refreshes `sitemap.xml`). Keep the vacancies section itself. With no cards left it shows "No vacancies at the moment" with the recruitment email by itself. `scripts/check-site.py` fails if a job page is left without a card.
+
+## Pages updated from GreenSIMS (December 2026)
+
+Four pages keep themselves up to date from GreenSIMS, the school's own system: the clubs page (`eca/`), the lunch menu (`documents/lunch-menu/`), Our Team (`our-school/our-team/`) and the calendar dates (the printable calendar PDF, `documents/calendar/` and the printable calendar cards on `parent-information/calendar-term-dates/`). Every evening at 19:00 Bangkok the GitHub workflow `.github/workflows/greensims-feed.yml` runs `scripts/greensims/update-from-greensims.py`, which reads GreenSIMS's public website feed (read only; it holds no student or parent details), rewrites those pages in their existing design, runs the site checks and publishes. To change any of these, change GreenSIMS: hand edits to these parts of the pages are replaced the next evening. Fees and job vacancies are not part of this and stay manual.
+
+- Nothing is published from a part of the feed that is missing, empty or looks wrong (for example clubs or staff suddenly under half of what the page shows); that page stays as it was, and the run opens an issue, which GitHub emails to the repository owner. The same happens if GreenSIMS cannot be reached two evenings running, or if the feed's `feed_version` is not 1.
+- Staff photos: the website keeps its own approved crops (`scripts/greensims/team-photos.json` maps each staff key to its photo file). A new member of staff, or a photo that changes in GreenSIMS, is fetched, cropped square and saved as a 384 px WebP (`team-<key>-gs-<code>.webp`). Staff with no photo show the line-person placeholder.
+- Lunch menu: the "original PDF" buttons stay only while GreenSIMS's menu matches that PDF; once the menu changes there, they are taken off so families never see an old menu.
+- Calendar: the PDF is rebuilt (with `scripts/calendar/build-calendar.py`, same layout) only when GreenSIMS's term dates, holidays, public holidays or INSET days change, and next year's PDF appears on the calendar page as soon as GreenSIMS has next year's dates. One-off closures stay on the live calendar only.
+- To run it by hand: Actions > Update website from GreenSIMS > Run workflow. To test changes to the script without touching the live site: `python3 scripts/greensims/update-from-greensims.py --feed scripts/greensims/test/sample-feed.json --no-photos --no-pdf --today 2026-12-10`, then `git diff` and `git checkout -- .`.
