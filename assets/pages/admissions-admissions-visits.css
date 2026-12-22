@@ -90,3 +90,10 @@ linear-gradient(35deg,var(--green-pale),var(--sand));display:flex;align-items:ce
 .enquiry-thanks p{margin:0}
 @media(max-width:850px){.enquiry-grid{grid-template-columns:1fr;gap:24px}.enquiry-form{grid-template-columns:1fr;padding:22px}}
 .enquiry-intro .enquiry-alt a[href^="tel:"]{white-space:nowrap}
+/* merged visit + enquiry block */
+.enquiry-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"intro form" "photo form";gap:28px 56px}
+.enquiry-intro{grid-area:intro}.enquiry-photo{grid-area:photo;align-self:end;margin:0}.enquiry-form{grid-area:form}
+.enquiry-intro .enquiry-alt a[data-path]{margin-left:6px}
+@media(max-width:850px){.enquiry-grid{grid-template-areas:"intro" "form" "photo";gap:24px}}
+@media(min-width:851px){.enquiry-form{align-self:stretch;grid-template-rows:auto auto auto 1fr auto auto}.enquiry-form .msg{display:flex;flex-direction:column}.enquiry-form .msg textarea{flex:1}}
+@media(max-width:850px){.enquiry-grid{grid-template-columns:1fr}}
