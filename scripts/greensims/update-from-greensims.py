@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Update the website from the GreenSIMS website feed (clubs, lunch menu, Our Team).
-The calendar part is switched off for now (see main()).
+"""Update the website from the GreenSIMS website feed (clubs and lunch menu).
+The Our Team and calendar parts are switched off for now (see main()).
 
 Usage:
   python3 scripts/greensims/update-from-greensims.py              # fetch the live feed and update pages
   python3 scripts/greensims/update-from-greensims.py --feed F.json # use a saved feed instead (testing)
 
 Runs every evening from .github/workflows/greensims-feed.yml. GreenSIMS is the
-only source for these three pages: change the clubs, menu or staff list
-in GreenSIMS, not here. Fees, vacancies and the calendar stay manual and are not touched.
+only source for these two pages: change the clubs or menu in GreenSIMS,
+not here. Our Team, fees, vacancies and the calendar stay manual and are not touched.
 
 Safety rules (agreed with GreenSIMS, December 2026):
 - A page is only rewritten from a part of the feed that is present and valid.
@@ -554,11 +554,12 @@ def main():
     if feed.get('feed_version') != 1:
         sys.exit(f'GreenSIMS feed_version is {feed.get("feed_version")!r}, not 1. Nothing was changed; the website script needs updating.')
     today = date.fromisoformat(args.today) if args.today else datetime.now(BANGKOK).date()
-    for name, build in (('clubs', lambda p: build_clubs(p)), ('lunch_menu', lambda p: build_lunch(p)),
-                        ('team', lambda p: build_team(p, not args.no_photos))):
-        # The calendar is switched off until GreenSIMS's calendar is ready (George, 20 Dec 2026):
-        # the printable PDF and calendar pages are kept by hand. To switch it back on, add
-        # ('calendar', lambda p: build_calendar(p, today, not args.no_pdf)) to this list.
+    for name, build in (('clubs', lambda p: build_clubs(p)), ('lunch_menu', lambda p: build_lunch(p))):
+        # Only clubs and the lunch menu come from GreenSIMS. Switched off and kept by hand:
+        # - calendar (George, 20 Dec 2026, until GreenSIMS's calendar is ready):
+        #   ('calendar', lambda p: build_calendar(p, today, not args.no_pdf))
+        # - Our Team (George, 22 Dec 2026): ('team', lambda p: build_team(p, not args.no_photos))
+        # To switch one back on, add its line to this list.
         part = feed.get(name)
         if not isinstance(part, dict) or not part:
             problems.append(f'{name}: missing from the feed; page kept.')
