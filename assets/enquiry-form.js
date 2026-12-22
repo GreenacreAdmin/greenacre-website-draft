@@ -20,7 +20,7 @@
   // What the school receives (the Google Form answers and the email) stays in English.
   var TEXT = {
     en: { sending: 'Sending...', send: 'Send enquiry', thanks: 'Thank you, we have your enquiry', reply: 'The Admissions team will reply by email, usually within two school days.' },
-    th: { sending: 'กำลังส่ง...', send: 'ส่งคำถาม', thanks: 'ขอบคุณ เราได้รับคำสอบถามของคุณแล้ว', reply: 'ฝ่ายรับสมัครจะตอบกลับทางอีเมล โดยปกติภายในสองวันทำการของโรงเรียน' },
+    th: { sending: 'กำลังส่ง...', send: 'ส่งข้อความสอบถาม', thanks: 'ขอบคุณ เราได้รับคำสอบถามของคุณแล้ว', reply: 'ฝ่ายรับสมัครจะตอบกลับทางอีเมล โดยปกติภายในสองวันทำการของโรงเรียน' },
     ru: { sending: 'Отправка...', send: 'Отправить запрос', thanks: 'Спасибо, мы получили ваш запрос', reply: 'Отдел приёма ответит по электронной почте, обычно в течение двух учебных дней.' },
     he: { sending: 'שולחים...', send: 'שליחת הפנייה', thanks: 'תודה, הפנייה שלכם התקבלה', reply: 'צוות ההרשמה ישיב במייל, בדרך כלל תוך שני ימי לימודים.' },
     fr: { sending: 'Envoi...', send: 'Envoyer la demande', thanks: 'Merci, nous avons bien reçu votre demande', reply: 'Le service des admissions vous répondra par e-mail, en général sous deux jours d’école.' },
