@@ -10,6 +10,9 @@ and {{HOME}} the link to the homepage ("./" on the homepage itself).
 from pathlib import Path
 import json, re, sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'translations'))
+from languages import TRANSLATED, switcher
+
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKS = {
     'header': re.compile(r'<header class="site-header".*?</header>', re.S),
@@ -64,7 +67,7 @@ def targets():
         if '.git' in page.parts: continue
         rel = page.parent.relative_to(ROOT).as_posix()
         rel = '' if rel == '.' else rel
-        if rel in aliases: continue
+        if rel in aliases or rel.split('/')[0] in TRANSLATED: continue  # th/, ru/, he/ are made by translations/build-translations.py
         prefix = '../' * len(rel.split('/')) if rel else ''
         yield page, prefix, prefix or './', rel
     # The 404 page is generated from this template with an absolute base URL.
@@ -77,6 +80,7 @@ def build(check=False):
         new = text
         for name, pattern in BLOCKS.items():
             block = partial(name).replace('{{ROOT}}', prefix).replace('{{HOME}}', home)
+            block = block.replace('{{LANGUAGES}}\n', switcher('en', rel, prefix) + '\n' if rel is not None and switcher('en', rel, prefix) else '')
             if len(pattern.findall(new)) != 1:
                 raise SystemExit(f'{page.relative_to(ROOT)}: expected one {name}')
             new = pattern.sub(lambda m: block, new)

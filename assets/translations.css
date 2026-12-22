@@ -1,0 +1,18 @@
+/* Loaded only on the translated copies of the site (th/, ru/, he/, fr/, de/). */
+
+/* Comfortaa has Latin and Russian letters; Thai and Hebrew letters come from Mitr and Rubik,
+   letter by letter, so English names and numbers keep the site's own font. */
+:lang(th) body, :lang(th) body *:not(svg):not(svg *){font-family:"Comfortaa","Mitr",sans-serif!important}
+:lang(he) body, :lang(he) body *:not(svg):not(svg *){font-family:"Comfortaa","Rubik",sans-serif!important}
+/* Thai tone marks sit above and below the line: give lines a little more room. */
+:lang(th) body{line-height:1.75}
+/* Mitr's regular weight looks bold next to Comfortaa: running text uses its light weight. */
+:lang(th) :is(p,li,td,dd,label,blockquote,figcaption,input,select,textarea):not(:is(h1,h2,h3,h4,strong,b,th) *){font-weight:300}
+:lang(th) :is(p,li,td,dd,label) :is(strong,b){font-weight:500}
+
+.translation-note{background:color-mix(in srgb, var(--shell-green) 55%, #fff);border-top:1px solid rgba(23,34,24,.1)}
+.translation-note p{width:min(calc(100% - 46px),1300px);margin:0 auto;padding:12px 0;font-size:.85rem;line-height:1.5;color:var(--shell-ink)}
+.translation-note a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* Right-to-left (Hebrew): drop-down arrows sit on the left, with the same space as in English. */
+[dir="rtl"] .enquiry-form select{background-position:left 20px center}

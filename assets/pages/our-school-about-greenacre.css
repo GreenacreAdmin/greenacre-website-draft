@@ -51,7 +51,7 @@
 .aims-section-stage40 .aims-heading-block ul.aims-primary{
   columns:1!important;
   margin:30px 0 0!important;
-  padding-left:22px!important;
+  padding-inline-start:22px!important;
 }
 .aims-section-stage40 .aims-heading-block ul.aims-primary li{
   break-inside:avoid!important;
@@ -63,7 +63,7 @@
   columns:1!important;
   column-count:1!important;
   margin:43px 0 0!important;
-  padding-left:22px!important;
+  padding-inline-start:22px!important;
   max-width:760px!important;
   align-self:start!important;
 }
@@ -159,7 +159,7 @@ main > section:last-of-type:not(.page-hero):not(.subhero){padding-bottom:34px!im
   margin:0;
   padding:22px 26px;
   background:#fff;
-  border-left:5px solid var(--orange);
+  border-inline-start:5px solid var(--orange);
   border-radius:0 16px 16px 0;
   font-size:1.05rem;
   line-height:1.8;

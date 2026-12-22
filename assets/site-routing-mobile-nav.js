@@ -92,6 +92,8 @@
     });
   }
 
+  const lang=document.documentElement.lang;
+  const MENU_TEXT={en:['Menu','Close'],th:['เมนู','ปิด'],ru:['Меню','Закрыть'],he:['תפריט','סגירה'],fr:['Menu','Fermer'],de:['Menü','Schließen']};
   const t=document.querySelector('.menu-toggle');
   const n=document.querySelector('.site-nav');
 
@@ -99,7 +101,17 @@
     t.addEventListener('click',()=>{
       const open=n.classList.toggle('open');
       t.setAttribute('aria-expanded',String(open));
-      t.textContent=open?'Close':'Menu';
+      t.textContent=open?(MENU_TEXT[lang]||MENU_TEXT.en)[1]:(MENU_TEXT[lang]||MENU_TEXT.en)[0];
     });
+  }
+
+  // Language button: opens a short list of the same page in each language.
+  const ls=document.querySelector('.lang-switch');
+  if(ls){
+    const b=ls.querySelector('button');
+    const setOpen=open=>{ls.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));};
+    b.addEventListener('click',e=>{e.stopPropagation();setOpen(!ls.classList.contains('open'));});
+    document.addEventListener('click',e=>{if(!ls.contains(e.target))setOpen(false);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ls.classList.contains('open')){setOpen(false);b.focus();}});
   }
 })();

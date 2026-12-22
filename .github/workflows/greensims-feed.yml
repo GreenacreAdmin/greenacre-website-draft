@@ -40,6 +40,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           python3 scripts/greensims/update-from-greensims.py --feed scripts/greensims/test/sample-feed.json --no-photos --no-pdf --today 2026-12-10
+          python3 scripts/translations/build-translations.py
           python3 scripts/update-search-metadata.py
           python3 scripts/check-site.py
           git diff --stat
@@ -54,18 +55,39 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "No changes."; exit 0; fi
+          # Language versions: kept translations are reused; new or changed clubs and
+          # lunch text shows in English there until it is translated.
+          python3 scripts/translations/build-translations.py | tee translations.txt
           python3 scripts/update-search-metadata.py
           python3 scripts/update-search-metadata.py --check
           python3 scripts/check-site.py
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A eca documents parent-information our-school assets scripts sitemap.xml
+          git add -A eca learning documents parent-information our-school assets scripts sitemap.xml th ru he fr de
           git commit -m "Update from GreenSIMS ($(TZ=Asia/Bangkok date +'%d %b %Y'))" -m "$(cat update.txt)"
           git push
           # Ask GitHub Pages to publish (a push from this workflow may not start a build by itself).
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # One open issue lists clubs or lunch text that the language versions show in English.
+      - name: Note text waiting for translation
+        if: github.event_name != 'pull_request' && hashFiles('translations.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -q "Shown in English until translated" translations.txt || exit 0
+          title="Language versions: new clubs or lunch text to translate"
+          if gh issue list --repo "${{ github.repository }}" --state open --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then exit 0; fi
+          {
+            echo "Tonight's update from GreenSIMS added or changed clubs or lunch text. The Thai, Russian, Hebrew, French and German pages show it in English until it is translated (ask Claude to translate it). Nothing is wrong on the site."
+            echo
+            echo '```'
+            cat translations.txt
+            echo '```'
+          } > body.md
+          gh issue create --repo "${{ github.repository }}" --title "$title" --body-file body.md --assignee GreenacreAdmin || gh issue create --repo "${{ github.repository }}" --title "$title" --body-file body.md
 
       - name: Open an issue (emails the owner)
         if: github.event_name != 'pull_request' && steps.update.outcome == 'failure'

@@ -37,7 +37,7 @@
 @media print{.clubs-filters,.clubs-toolbar{display:none}.club-description{display:block!important}.clubs-grid{display:block}.term-club{break-inside:avoid;margin-bottom:10px}}
 
 /* Activity tags, day buttons and day bands (11 October 2026) */
-.term-club{--club-ink:#24613c;--club-tint:#e3f0e7;border-left:5px solid var(--club-ink)}
+.term-club{--club-ink:#24613c;--club-tint:#e3f0e7;border-inline-start:5px solid var(--club-ink)}
 .club--sport{--club-ink:#24613c;--club-tint:#e3f0e7}
 .club--arts{--club-ink:#8a2f5a;--club-tint:#f7e6ee}
 .club--thai{--club-ink:#8a4a12;--club-tint:#f9ecdf}

@@ -12,7 +12,7 @@ section{padding:46px 0}
 .eyfs-group-intro{color:#5f6b61;font-size:.9rem;margin:0 0 14px;line-height:1.6}
 .eyfs-area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .eyfs-area-group--specific .eyfs-area-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.eyfs-area-card{min-width:0;background:var(--area-surface);border:1px solid color-mix(in srgb,var(--area-accent) 12%,transparent);border-left:4px solid var(--area-accent);border-radius:18px;padding:21px;box-shadow:0 7px 20px color-mix(in srgb,var(--green-dark) 6%,transparent)}
+.eyfs-area-card{min-width:0;background:var(--area-surface);border:1px solid color-mix(in srgb,var(--area-accent) 12%,transparent);border-inline-start:4px solid var(--area-accent);border-radius:18px;padding:21px;box-shadow:0 7px 20px color-mix(in srgb,var(--green-dark) 6%,transparent)}
 .eyfs-area-card h4{margin:0 0 8px;color:var(--area-accent);font-size:17px;font-weight:700;line-height:1.35}
 .eyfs-area-card p{margin:0;color:#59665c;font-size:14px;line-height:1.65}
 @media(max-width:1000px){.eyfs-area-group--specific .eyfs-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -52,7 +52,7 @@ linear-gradient(35deg,var(--green-pale),var(--sand));display:flex;align-items:ce
 .staff{padding:22px;border-radius:18px;background:white;border:1px solid color-mix(in srgb, var(--green) 12%, transparent)}
 .staff strong{display:block;color:var(--green-dark);margin-bottom:4px}
 .staff span{font-size:.9rem;color:#59635c}
-.note{padding:24px;border-left:4px solid var(--orange);background:#fff;border-radius:0 16px 16px 0}
+.note{padding:24px;border-inline-start:4px solid var(--orange);background:#fff;border-radius:0 16px 16px 0}
 @media(max-width:850px){.wrap{width:min(calc(100% - 32px),var(--max))}.staff-grid{grid-template-columns:1fr}.temp-photo{min-height:280px}main section{padding:52px 0}}
 
 /* ---- learning-page-additions ---- */
@@ -73,5 +73,5 @@ linear-gradient(35deg,var(--green-pale),var(--sand));display:flex;align-items:ce
 .photo-plan.early{background:linear-gradient(color-mix(in srgb, var(--green-deep) 10%, transparent),color-mix(in srgb, var(--green-deep) 18%, transparent)),url('../images/temp/classroom-teacher.webp') center/cover}
 .photo-plan.primary{background:linear-gradient(color-mix(in srgb, var(--green-deep) 10%, transparent),color-mix(in srgb, var(--green-deep) 18%, transparent)),url('../images/temp/primary-reading.webp') center/cover}
 .photo-plan.secondary{background:linear-gradient(color-mix(in srgb, var(--green-deep) 10%, transparent),color-mix(in srgb, var(--green-deep) 18%, transparent)),url('../images/temp/secondary-learning.webp') center/cover}
-.note-list{padding-left:20px}.note-list li{margin-bottom:10px}
+.note-list{padding-inline-start:20px}.note-list li{margin-bottom:10px}
 @media(max-width:850px){.phase-links,.pathway,.feature-list{grid-template-columns:1fr}.photo-plan{min-height:280px}}

@@ -195,7 +195,7 @@
       font-size: clamp(1.9rem, 2.35vw, 2.55rem);
       line-height: 1.12;
       letter-spacing: -0.02em;
-      text-align: left;
+      text-align: start;
       white-space: nowrap;
     }
 
@@ -393,8 +393,8 @@
     .values::before {
       content: "";
       position: absolute;
-      left: 10%;
-      right: 10%;
+      inset-inline-start: 10%;
+      inset-inline-end: 10%;
       top: 15px;
       height: 1px;
       background: rgba(230,160,103,.55);
@@ -448,8 +448,8 @@
 
     .pathway-mark-inner {
       max-width: 330px;
-      padding-left: 28px;
-      border-left: 4px solid var(--orange);
+      padding-inline-start: 28px;
+      border-inline-start: 4px solid var(--orange);
     }
 
     .pathway-mark strong {
@@ -736,8 +736,8 @@
       }
 
       .facebook-xfbml-wrap {
-        padding-left: 0;
-        padding-right: 0;
+        padding-inline-start: 0;
+        padding-inline-end: 0;
       }
     }
 
@@ -824,7 +824,7 @@
     .testimonial-dot::before {
       content: "";
       position: absolute;
-      left: 50%;
+      inset-inline-start: 50%;
       top: 50%;
       width: 10px;
       height: 10px;
@@ -1080,8 +1080,8 @@
     @media (max-width: 700px) {
       .facebook-xfbml-wrap {
         min-height: 600px;
-        padding-left: 0;
-        padding-right: 0;
+        padding-inline-start: 0;
+        padding-inline-end: 0;
       }
     }
 

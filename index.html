@@ -16,6 +16,13 @@
 <link rel="icon" type="image/png" href="assets/images/greenacre-favicon.png"/>
 <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('wait-photos');</script>
 <link rel="canonical" href="https://greenacreadmin.github.io/greenacre-website-draft/">
+<link rel="alternate" hreflang="en" href="https://greenacreadmin.github.io/greenacre-website-draft/">
+<link rel="alternate" hreflang="th" href="https://greenacreadmin.github.io/greenacre-website-draft/th/">
+<link rel="alternate" hreflang="ru" href="https://greenacreadmin.github.io/greenacre-website-draft/ru/">
+<link rel="alternate" hreflang="he" href="https://greenacreadmin.github.io/greenacre-website-draft/he/">
+<link rel="alternate" hreflang="fr" href="https://greenacreadmin.github.io/greenacre-website-draft/fr/">
+<link rel="alternate" hreflang="de" href="https://greenacreadmin.github.io/greenacre-website-draft/de/">
+<link rel="alternate" hreflang="x-default" href="https://greenacreadmin.github.io/greenacre-website-draft/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Greenacre International School">
 <meta property="og:title" content="Greenacre International School | Koh Samui">
@@ -82,6 +89,7 @@
 </div>
 </div>
 </nav>
+<div class="lang-switch" translate="no"><button aria-expanded="false" aria-haspopup="true" aria-label="Choose language: English" class="lang-switch__button" type="button"><svg aria-hidden="true" class="lang-switch__icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lang-switch__long">English</span><span class="lang-switch__short">EN</span></button><div class="lang-switch__menu"><a dir="ltr" href="./" hreflang="en" lang="en" aria-current="true">English</a><a dir="ltr" href="th/" hreflang="th" lang="th">ไทย</a><a dir="ltr" href="ru/" hreflang="ru" lang="ru">Русский</a><a dir="rtl" href="he/" hreflang="he" lang="he">עברית</a><a dir="ltr" href="fr/" hreflang="fr" lang="fr">Français</a><a dir="ltr" href="de/" hreflang="de" lang="de">Deutsch</a></div></div>
 </div>
 </header>
 <main id="main-content" class="page">
@@ -410,7 +418,13 @@
 
       const updatePauseButton = () => {
         if (!pauseButton) return;
-        pauseButton.textContent = manuallyPaused ? 'Play testimonials' : 'Pause testimonials';
+        // Wording for each language version of the page (see scripts/translations/).
+        const words = {
+          en: ['Pause testimonials', 'Play testimonials'], th: ['หยุดเลื่อนความประทับใจจากผู้ปกครอง', 'เลื่อนความประทับใจจากผู้ปกครองต่อ'],
+          ru: ['Остановить отзывы', 'Продолжить отзывы'], he: ['השהיית ההמלצות', 'הפעלת ההמלצות'],
+          fr: ['Mettre en pause les témoignages', 'Reprendre les témoignages'], de: ['Erfahrungsberichte anhalten', 'Erfahrungsberichte fortsetzen']
+        }[document.documentElement.lang] || ['Pause testimonials', 'Play testimonials'];
+        pauseButton.textContent = manuallyPaused ? words[1] : words[0];
         pauseButton.setAttribute('aria-pressed', manuallyPaused ? 'true' : 'false');
       };
 

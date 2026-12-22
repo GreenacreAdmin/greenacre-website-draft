@@ -184,6 +184,10 @@ def build_clubs(part):
     new = re.sub(r'(<p id="club-results"[^>]*>)\d+ club sessions', lambda m: f'{m.group(1)}{len(items)} club sessions', new)
     if write_if_changed(path, new):
         notes.append(f'Clubs: updated ({label}, {len(items)} clubs).')
+    # The Clubs & ECAs page links to the current term's clubs by name.
+    intro = 'learning/clubs-ecas/index.html'
+    text = (ROOT / intro).read_text()
+    write_if_changed(intro, re.sub(r'(View )\d{4}-\d{2} Term \w+( Clubs)', lambda m: m.group(1) + label + m.group(2), text))
     for i in items:
         t = club_title(i['title'])
         if t not in known:

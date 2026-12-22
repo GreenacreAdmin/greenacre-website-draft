@@ -31,10 +31,21 @@ if (box) {
     };
     await draw();
 
+    // Wording for each language version of the page (see scripts/translations/).
+    const TEXT = {
+      en: { hint: 'Tap a page to enlarge it.', enlarged: 'Enlarged page', close: 'Close' },
+      th: { hint: 'แตะที่หน้าเพื่อขยาย', enlarged: 'หน้าที่ขยาย', close: 'ปิด' },
+      ru: { hint: 'Нажмите на страницу, чтобы увеличить её.', enlarged: 'Увеличенная страница', close: 'Закрыть' },
+      he: { hint: 'הקישו על עמוד כדי להגדיל אותו.', enlarged: 'עמוד מוגדל', close: 'סגירה' },
+      fr: { hint: 'Touchez une page pour l’agrandir.', enlarged: 'Page agrandie', close: 'Fermer' },
+      de: { hint: 'Tippen Sie auf eine Seite, um sie zu vergrößern.', enlarged: 'Vergrößerte Seite', close: 'Schließen' }
+    };
+    const text = TEXT[document.documentElement.lang] || TEXT.en;
+
     // Phones: tap a page to open it large in a scrollable view (pinch to zoom also works).
     const hint = document.createElement('p');
     hint.className = 'pdf-pages__hint';
-    hint.textContent = 'Tap a page to enlarge it.';
+    hint.textContent = text.hint;
     box.before(hint);
     const small = () => box.clientWidth < 760;
     box.addEventListener('click', event => {
@@ -47,11 +58,11 @@ if (box) {
       zoom.className = 'pdf-zoom';
       zoom.setAttribute('role', 'dialog');
       zoom.setAttribute('aria-modal', 'true');
-      zoom.setAttribute('aria-label', 'Enlarged page');
+      zoom.setAttribute('aria-label', text.enlarged);
       const close = document.createElement('button');
       close.type = 'button';
       close.className = 'pdf-zoom__close';
-      close.textContent = 'Close';
+      close.textContent = text.close;
       const scroller = document.createElement('div');
       scroller.className = 'pdf-zoom__scroll';
       zoom.append(close, scroller);
