@@ -1,12 +1,7 @@
 /* Loaded only on the translated copies of the site (th/, ru/, he/, fr/, de/). */
 
-/* Thai and Hebrew letters come from Mitr and Rubik (assets/fonts/), letter by letter, so English
-   names and numbers keep the site's own Comfortaa. Each has a light face for ordinary text and one
-   medium face for every bolder weight: their bold faces look much heavier than Comfortaa's. */
-@font-face{font-family:"Greenacre Thai";src:url(fonts/mitr-300-thai.woff2) format("woff2");font-weight:100 499;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"Greenacre Thai";src:url(fonts/mitr-400-thai.woff2) format("woff2");font-weight:500 900;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
-@font-face{font-family:"Greenacre Hebrew";src:url(fonts/rubik-400-hebrew.woff2) format("woff2");font-weight:100 499;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:"Greenacre Hebrew";src:url(fonts/rubik-500-hebrew.woff2) format("woff2");font-weight:500 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+/* Thai and Hebrew letters come from "Greenacre Thai" and "Greenacre Hebrew" (defined in site.css),
+   letter by letter, so English names and numbers keep the site's own Comfortaa. */
 :lang(th) body, :lang(th) body *:not(svg):not(svg *){font-family:"Comfortaa","Greenacre Thai",sans-serif!important}
 :lang(he) body, :lang(he) body *:not(svg):not(svg *){font-family:"Comfortaa","Greenacre Hebrew",sans-serif!important}
 /* Comfortaa draws several Russian letters in a handwritten style (п, т, д read as n, m, g):

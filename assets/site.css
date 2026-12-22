@@ -1579,14 +1579,22 @@ footer.site-footer{height:auto;min-height:0}
 }
 
 /* ==== Language button (top right of the header; English, Thai, Russian, Hebrew) ==== */
+/* Thai (Mitr) and Hebrew (Rubik) letters, self-hosted in assets/fonts/: used by the language menu on every
+   page and by the Thai and Hebrew pages (translations.css). Browsers fetch a file only when its letters are
+   shown. Each has a light face for text and one lighter bold face, since their bold faces look much
+   heavier than Comfortaa's. */
+@font-face{font-family:"Greenacre Thai";src:url(fonts/mitr-300-thai.woff2) format("woff2");font-weight:100 499;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Greenacre Thai";src:url(fonts/mitr-400-thai.woff2) format("woff2");font-weight:500 900;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Greenacre Hebrew";src:url(fonts/rubik-400-hebrew.woff2) format("woff2");font-weight:100 499;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Greenacre Hebrew";src:url(fonts/rubik-500-hebrew.woff2) format("woff2");font-weight:500 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 .lang-switch{position:relative;flex:0 0 auto;order:5}
-.lang-switch__button{display:flex;align-items:center;gap:7px;border:1px solid rgba(23,34,24,.22);background:rgba(255,255,255,.45);border-radius:999px;padding:9px 14px;font:700 .9rem/1 "Comfortaa","Mitr","Rubik",sans-serif;color:var(--shell-ink);cursor:pointer}
+.lang-switch__button{display:flex;align-items:center;gap:7px;border:1px solid rgba(23,34,24,.22);background:rgba(255,255,255,.45);border-radius:999px;padding:9px 14px;font:700 .9rem/1 "Comfortaa","Greenacre Thai","Greenacre Hebrew",sans-serif;color:var(--shell-ink);cursor:pointer}
 .lang-switch__button::after{content:"";width:0;height:0;border-inline:4px solid transparent;border-top:5px solid currentColor;margin-inline-start:2px}
 .lang-switch__button:hover,.lang-switch.open .lang-switch__button{background:rgba(255,255,255,.7)}
 .lang-switch__short{display:none}
 .lang-switch__menu{display:none;position:absolute;inset-inline-end:0;top:calc(100% + 8px);min-width:170px;padding:8px;background:#fff;border:1px solid color-mix(in srgb, var(--green) 14%, transparent);border-radius:16px;box-shadow:0 18px 48px rgba(37,72,45,.16);z-index:2}
 .lang-switch.open .lang-switch__menu{display:grid}
-.lang-switch__menu a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--shell-ink);font:700 .95rem/1.3 "Comfortaa","Mitr","Rubik",sans-serif;text-align:start}
+.lang-switch__menu a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--shell-ink);font:700 .95rem/1.3 "Comfortaa","Greenacre Thai","Greenacre Hebrew",sans-serif;text-align:start}
 .lang-switch__menu a:hover{background:color-mix(in srgb, var(--shell-green) 45%, #fff)}
 .lang-switch__menu a[aria-current="true"]{background:color-mix(in srgb, var(--shell-green) 70%, #fff)}
 @media(max-width:980px){
