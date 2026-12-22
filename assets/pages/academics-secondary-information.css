@@ -1,0 +1,42 @@
+/* academics/secondary-information: Secondary Parent Information (hidden page, English only).
+   Uses the same cards, tables and notices as Key Information. */
+
+/* ---- cards, tables, notices (as on Key Information) ---- */
+.action-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 18px;background:var(--green-fill-dark);color:#fff}
+.action.alt{background:#fff;color:var(--green-dark);border:1px solid color-mix(in srgb, var(--green) 22%, transparent)}
+.notice{background:var(--green-wash);border-inline-start:5px solid var(--orange);border-radius:0 18px 18px 0;padding:22px 26px;margin-top:20px}
+.notice strong{display:block;color:var(--green-dark);font-size:1.05rem;margin-bottom:6px}
+.notice p{margin:0}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.info-card{background:#fff;border:1px solid color-mix(in srgb, var(--green) 12%, transparent);border-radius:20px;padding:24px}
+.info-card strong{display:block;color:var(--green-dark);font-size:1.05rem;margin-bottom:7px}
+.info-card p:last-child{margin-bottom:0}
+.time-table{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;border-radius:18px;overflow:hidden}
+.time-table th,.time-table td{padding:15px 18px;text-align:start;vertical-align:top;border-bottom:1px solid color-mix(in srgb, var(--green) 12%, transparent)}
+.time-table th{background:var(--green-fill-dark);color:#fff}
+.time-table tr:last-child td{border-bottom:0}
+.small-note{font-size:.86rem;color:#667268;margin-top:12px}
+
+/* ---- this page ---- */
+.jump-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.jump-links a{padding:9px 18px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb, var(--green) 22%, transparent);color:var(--green-dark);font-weight:700;font-size:.88rem;text-decoration:none}
+.jump-links a:hover,.jump-links a:focus-visible{background:var(--green-wash)}
+main section[id]{scroll-margin-top:96px}
+.table-scroll{overflow-x:auto}
+.date-table td:first-child{width:30%;font-weight:700;color:var(--green-dark)}
+.date-table .is-assessment td{background:var(--green-wash)}
+.date-table .is-exam td{background:color-mix(in srgb, var(--orange) 12%, #fff)}
+.date-tag{display:inline-block;margin-inline-end:6px;padding:2px 10px;border-radius:999px;background:var(--green-pale);color:var(--green-dark);font-size:.76rem;font-weight:700;vertical-align:1px}
+.is-exam .date-tag{background:color-mix(in srgb, var(--orange) 24%, #fff);color:var(--orange-text)}
+.sub-heading{margin-top:34px}
+.contact-list{margin:0 0 12px;padding-inline-start:20px}
+.contact-list li{margin-bottom:6px}
+
+@media(max-width:850px){
+  .info-grid{grid-template-columns:1fr}
+  .time-table{font-size:.88rem}
+  .time-table th,.time-table td{padding:12px 10px}
+  .date-table td:first-child{width:36%}
+  main section[id]{scroll-margin-top:84px}
+}

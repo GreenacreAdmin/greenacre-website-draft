@@ -1601,6 +1601,8 @@ footer.site-footer{height:auto;min-height:0}
   .site-header__inner{justify-content:flex-start}
   .lang-switch{order:1;margin-inline-start:auto}
   .site-header .menu-toggle{order:2;margin-inline-start:-16px}
+  /* English-only pages have no language button: keep Menu on the far side. */
+  .site-header__inner:not(:has(.lang-switch)) .menu-toggle{margin-inline-start:auto}
   .lang-switch__button{padding:9px 12px;font-size:.8rem}
   .lang-switch__long{display:none}.lang-switch__short{display:inline}
 }
