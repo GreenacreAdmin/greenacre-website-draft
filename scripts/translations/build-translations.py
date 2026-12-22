@@ -52,16 +52,23 @@ def load(code):
 
 
 def rewrite_url(url, rel, code):
-    """English page `rel` links to `url`; the copy sits one folder deeper under code/."""
+    """English page `rel` links to `url`; the copy sits at code/rel. Link to the same target,
+    or to its translated copy when there is one."""
     if not url or url.startswith(('#', '/', 'mailto:', 'tel:', 'data:', 'javascript:')) or re.match(r'^[a-z][a-z0-9+.-]*:', url, re.I):
         return url
-    path, sep, rest = re.match(r'([^?#]*)([?#]?)(.*)', url).groups()
-    target = posixpath.normpath(posixpath.join(rel, path)) if path else rel
+    path, rest = re.match(r'([^?#]*)(.*)', url).groups()
+    if not path:
+        return url
+    target = posixpath.normpath(posixpath.join(rel or '.', path))
     target = '' if target == '.' else target
-    if path in ('', './') or path.endswith('/'):
-        if is_translated_page(target) and (ROOT / target / 'index.html').exists():
-            return url            # the translated copy sits at the same relative place
-    return '../' + url if not url.startswith('./') else '../' + url[2:]
+    page = path.endswith('/') or path in ('.', './')
+    if page and is_translated_page(target) and (ROOT / target / 'index.html').exists():
+        target = posixpath.join(code, target) if target else code
+    here = posixpath.join(code, rel) if rel else code
+    out = posixpath.relpath(target or '.', here)
+    if page and not out.endswith('/'):
+        out += '/'
+    return out + rest
 
 
 TERM = re.compile(r'(\d{4}-\d{2}) Term (\d)')
@@ -75,13 +82,16 @@ def new_term(key, table):
     shape = TERM.sub('#', key)
     for old, text in table.items():
         o = TERM.search(old)
-        if not o or TERM.sub('#', old) != shape or text.count(o.group(1)) != 1: continue
-        rest = text.replace(o.group(1), '\0')
+        if not o or TERM.sub('#', old) != shape: continue
+        year = re.compile(o.group(1).replace('-', '-(\u2060?)'))  # Hebrew keeps the year on one line with a word joiner
+        if len(year.findall(text)) != 1: continue
+        joiner = year.search(text).group(1)
+        rest = year.sub('\0', text)
         if len(re.findall(r'(?<!\d)' + o.group(2) + r'(?!\d)', rest)) != 1: continue
         rest = re.sub(r'(?<!\d)' + o.group(2) + r'(?!\d)', m.group(2), rest)
         rest = re.sub(r'\b1e\b', '1er', re.sub(r'\b([2-9])er\b', r'\1e', rest))  # French ordinals
         rest = re.sub(r'\bво ([13-9])-м\b', r'в \1-м', re.sub(r'\bв 2-м\b', 'во 2-м', rest))  # Russian во/в
-        return rest.replace('\0', m.group(1))
+        return rest.replace('\0', m.group(1).replace('-', '-' + joiner))
     return None
 
 
@@ -103,6 +113,10 @@ def localise(text, rel, code, table, missing):
     # what the school receives in English whatever language the page shows.
     text = OPTION.sub(lambda m: f'<option value="{m.group(1).replace(chr(34), "&quot;")}">{m.group(1)}</option>', text)
     text, _ = segments.apply(text, lookup)
+    # Direction marks that keep "2026-27" together on Hebrew pages are for the page itself,
+    # not for the browser tab title or search and sharing descriptions.
+    unmark = lambda m: re.sub('[\u2060\u2066\u2069]', '', m.group(0))
+    text = re.sub(r'<title>.*?</title>|\scontent="[^"]*"', unmark, text, flags=re.S)
 
     text = URL_ATTRS.sub(lambda m: m.group(1) + rewrite_url(m.group(2), rel, code) + m.group(3), text)
     text = SRCSET.sub(lambda m: m.group(1) + ', '.join(
@@ -121,6 +135,14 @@ def localise(text, rel, code, table, missing):
     return text
 
 
+META = re.compile(r'<link rel="(?:canonical|alternate)"[^>]*>\s*|<meta (?:property="og:|name="twitter:)[^>]*>\s*')
+
+
+def bare(text):
+    """A page without its search tags, which scripts/update-search-metadata.py writes afterwards."""
+    return META.sub('', text)
+
+
 def build(check=False):
     problems, gaps, changed = [], {}, []
     wanted = set()
@@ -137,7 +159,7 @@ def build(check=False):
                     gaps.setdefault(code, []).extend(f'{rel}: {k}' for k in missing)
                 else:
                     problems.append(f'{code}/{rel or "(home)"}: {len(missing)} piece(s) of English have no translation, e.g. "{missing[0][:90]}"')
-            if not out.exists() or out.read_text() != new:
+            if not out.exists() or bare(out.read_text()) != bare(new):
                 changed.append(out.relative_to(ROOT).as_posix())
                 if not check:
                     out.parent.mkdir(parents=True, exist_ok=True)

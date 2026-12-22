@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = {
     'en': {'name': 'English', 'short': 'EN', 'dir': 'ltr', 'locale': 'en_GB', 'choose': 'Choose language'},
     'th': {'name': 'ไทย', 'short': 'TH', 'dir': 'ltr', 'locale': 'th_TH', 'choose': 'เลือกภาษา',
-           'font': 'Mitr:wght@400;500;600',
+           'font': 'Mitr:wght@300;400;500;600',
            'note': 'หน้านี้แปลจากภาษาอังกฤษ หากข้อความใดไม่ตรงกัน ให้ยึดฉบับภาษาอังกฤษเป็นหลัก',
            'read_english': 'อ่านฉบับภาษาอังกฤษ'},
     'ru': {'name': 'Русский', 'short': 'RU', 'dir': 'ltr', 'locale': 'ru_RU', 'choose': 'Выбрать язык',

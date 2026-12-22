@@ -15,16 +15,23 @@
 
 <link rel="icon" type="image/png" href="../assets/images/greenacre-favicon.png"/>
 <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('wait-photos');</script>
-<link rel="canonical" href="https://greenacreadmin.github.io/greenacre-website-draft/">
+<link href="../assets/translations.css" rel="stylesheet"/>
+<link rel="canonical" href="https://greenacreadmin.github.io/greenacre-website-draft/fr/">
+<link rel="alternate" hreflang="en" href="https://greenacreadmin.github.io/greenacre-website-draft/">
+<link rel="alternate" hreflang="th" href="https://greenacreadmin.github.io/greenacre-website-draft/th/">
+<link rel="alternate" hreflang="ru" href="https://greenacreadmin.github.io/greenacre-website-draft/ru/">
+<link rel="alternate" hreflang="he" href="https://greenacreadmin.github.io/greenacre-website-draft/he/">
+<link rel="alternate" hreflang="fr" href="https://greenacreadmin.github.io/greenacre-website-draft/fr/">
+<link rel="alternate" hreflang="de" href="https://greenacreadmin.github.io/greenacre-website-draft/de/">
+<link rel="alternate" hreflang="x-default" href="https://greenacreadmin.github.io/greenacre-website-draft/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Greenacre International School">
 <meta property="og:title" content="Greenacre International School | Koh Samui">
-<meta property="og:description" content="Greenacre International School on Koh Samui offers an inclusive learning pathway from age 3 through to Cambridge IGCSE.">
-<meta property="og:url" content="https://greenacreadmin.github.io/greenacre-website-draft/">
+<meta property="og:description" content="Greenacre International School à Koh Samui propose un parcours inclusif de 3 ans jusqu’au Cambridge IGCSE.">
+<meta property="og:url" content="https://greenacreadmin.github.io/greenacre-website-draft/fr/">
 <meta property="og:image" content="https://greenacreadmin.github.io/greenacre-website-draft/assets/images/optimized/home-hero-seedlings-v3-colour-v1.jpg">
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<link href="../assets/translations.css" rel="stylesheet"/>
 </head>
 <body><a class="skip-link" href="#main-content">Aller au contenu principal</a><header class="site-header">
 <div class="site-header__inner">
@@ -402,7 +409,13 @@
 
       const updatePauseButton = () => {
         if (!pauseButton) return;
-        pauseButton.textContent = manuallyPaused ? 'Play testimonials' : 'Pause testimonials';
+        // Wording for each language version of the page (see scripts/translations/).
+        const words = {
+          en: ['Pause testimonials', 'Play testimonials'], th: ['หยุดเลื่อนความประทับใจจากผู้ปกครอง', 'เลื่อนความประทับใจจากผู้ปกครองต่อ'],
+          ru: ['Остановить отзывы', 'Продолжить отзывы'], he: ['השהיית ההמלצות', 'הפעלת ההמלצות'],
+          fr: ['Mettre en pause les témoignages', 'Reprendre les témoignages'], de: ['Erfahrungsberichte anhalten', 'Erfahrungsberichte fortsetzen']
+        }[document.documentElement.lang] || ['Pause testimonials', 'Play testimonials'];
+        pauseButton.textContent = manuallyPaused ? words[1] : words[0];
         pauseButton.setAttribute('aria-pressed', manuallyPaused ? 'true' : 'false');
       };
 

@@ -228,3 +228,15 @@ Two pages keep themselves up to date from GreenSIMS, the school's own system: th
 - Lunch menu: the "original PDF" buttons stay only while GreenSIMS's menu matches that PDF; once the menu changes there, they are taken off so families never see an old menu.
 - Calendar (switched off for now): the script still holds the calendar code. To switch it back on, add the `calendar` line back to the list of parts in `main()` (the comment there shows it). It then rebuilds the PDF (with `scripts/calendar/build-calendar.py`, same layout) only when GreenSIMS's term dates, holidays, public holidays or INSET days change, and shows next year's PDF as soon as GreenSIMS has next year's dates. The live Google calendar section was removed from `parent-information/calendar-term-dates/` at the same time; it is in git history (PR #77) if wanted back.
 - To run it by hand: Actions > Update website from GreenSIMS > Run workflow. To test changes to the script without touching the live site: `python3 scripts/greensims/update-from-greensims.py --feed scripts/greensims/test/sample-feed.json --no-photos --no-pdf --today 2026-12-10`, then `git diff` and `git checkout -- .`.
+
+## Other languages (December 2026)
+
+The site also comes in Thai (`th/`), Russian (`ru/`), Hebrew (`he/`, right to left), French (`fr/`) and German (`de/`). These folders are **generated**: never edit them by hand.
+
+- Translations live in `translations/<language>/<page>.json`, each one stored against the exact English text it translates. If the English changes, the old translation no longer matches, so a translated page can never show out-of-date wording.
+- After changing any English page, run `python3 scripts/translations/build-translations.py`, then `scripts/update-search-metadata.py`. If English text has no translation yet, the build stops and lists it. To fill the gaps, run `build-translations.py --todo <language>`, translate `translations/todo-<language>.txt` (keep the `<1>…</1>` markers), and then run `build-translations.py --merge <language> <file>`.
+- Clubs (`eca/`) and the lunch menu come from GreenSIMS every night. On those two pages new or changed text shows in English until it is translated, and the nightly job opens one issue ("Language versions: new clubs or lunch text to translate") to say so. Term names such as "2026-27 Term 2" are translated automatically.
+- Pages that are English only: `academics/secondary-information/` and `academics/secondary-start-of-year/` (see `scripts/translations/languages.py`).
+- Words made by page scripts (menu button, club counts, "Expand all", the enquiry form's messages, the PDF viewer and the testimonial pause button) have a small dictionary per language inside each script.
+- Styles use start/end (logical) properties rather than left/right, so Hebrew mirrors automatically. Write new CSS the same way, for example `margin-inline-start` rather than `margin-left`. Hebrew-only fixes go in `assets/translations.css`.
+- `scripts/check-site.py` runs `build-translations.py --check`.
