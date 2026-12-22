@@ -16,6 +16,17 @@
     'eq-msg': 'entry.384483852'
   };
   var CONSENT = 'entry.64587128';
+  // Wording for each language version of the page (see scripts/translations/).
+  // What the school receives (the Google Form answers and the email) stays in English.
+  var TEXT = {
+    en: { sending: 'Sending...', send: 'Send enquiry', thanks: 'Thank you, we have your enquiry', reply: 'The Admissions team will reply by email, usually within two school days.' },
+    th: { sending: 'กำลังส่ง...', send: 'ส่งคำถาม', thanks: 'ขอบคุณ เราได้รับคำสอบถามของคุณแล้ว', reply: 'ฝ่ายรับสมัครจะตอบกลับทางอีเมล โดยปกติภายในสองวันทำการของโรงเรียน' },
+    ru: { sending: 'Отправка...', send: 'Отправить запрос', thanks: 'Спасибо, мы получили ваш запрос', reply: 'Отдел приёма ответит по электронной почте, обычно в течение двух учебных дней.' },
+    he: { sending: 'שולחים...', send: 'שליחת הפנייה', thanks: 'תודה, הפנייה שלכם התקבלה', reply: 'צוות ההרשמה ישיב במייל, בדרך כלל תוך שני ימי לימודים.' },
+    fr: { sending: 'Envoi...', send: 'Envoyer la demande', thanks: 'Merci, nous avons bien reçu votre demande', reply: 'Le service des admissions vous répondra par e-mail, en général sous deux jours d’école.' },
+    de: { sending: 'Wird gesendet...', send: 'Anfrage senden', thanks: 'Vielen Dank, wir haben Ihre Anfrage erhalten', reply: 'Das Aufnahmeteam antwortet per E-Mail, meist innerhalb von zwei Schultagen.' }
+  };
+  var text = TEXT[document.documentElement.lang] || TEXT.en;
   var value = function (id) { return (document.getElementById(id).value || '').trim(); };
 
   function openEmail() {
@@ -41,16 +52,16 @@
     Object.keys(FIELDS).forEach(function (id) { data.append(FIELDS[id], value(id)); });
     data.append(CONSENT, 'Agreed');
     button.disabled = true;
-    button.textContent = 'Sending...';
+    button.textContent = text.sending;
     fetch(ACTION, { method: 'POST', mode: 'no-cors', body: data })
       .then(function () {
-        form.innerHTML = '<div class="enquiry-thanks" role="status" tabindex="-1"><h3>Thank you, we have your enquiry</h3>' +
-          '<p>The Admissions team will reply by email, usually within two school days.</p></div>';
+        form.innerHTML = '<div class="enquiry-thanks" role="status" tabindex="-1"><h3>' + text.thanks + '</h3>' +
+          '<p>' + text.reply + '</p></div>';
         form.querySelector('.enquiry-thanks').focus();
       })
       .catch(function () {
         button.disabled = false;
-        button.textContent = 'Send enquiry';
+        button.textContent = text.send;
         var note = document.getElementById('enquiry-note');
         if (note) note.hidden = false;
         openEmail();

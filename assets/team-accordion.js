@@ -28,8 +28,12 @@
   const items = [...document.querySelectorAll('.staff-disclosure')];
   const button = document.querySelector('.staff-tools button');
   if (!items.length || !button) return;
+  // Wording for each language version of the page (see scripts/translations/).
+  const TEXT = { en: ['Expand all', 'Collapse all'], th: ['ขยายทั้งหมด', 'ย่อทั้งหมด'], ru: ['Развернуть все', 'Свернуть все'],
+    he: ['לפתוח הכול', 'לסגור הכול'], fr: ['Tout déplier', 'Tout replier'], de: ['Alle aufklappen', 'Alle zuklappen'] };
+  const text = TEXT[document.documentElement.lang] || TEXT.en;
   const sync = () => {
-    button.textContent = items.every(item => item.open) ? 'Collapse all' : 'Expand all';
+    button.textContent = items.every(item => item.open) ? text[1] : text[0];
   };
   button.hidden = false;
   button.addEventListener('click', () => {

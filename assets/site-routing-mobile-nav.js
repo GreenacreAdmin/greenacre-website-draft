@@ -93,7 +93,7 @@
   }
 
   const lang=document.documentElement.lang;
-  const MENU_TEXT={en:['Menu','Close'],th:['เมนู','ปิด'],ru:['Меню','Закрыть'],he:['תפריט','סגירה']};
+  const MENU_TEXT={en:['Menu','Close'],th:['เมนู','ปิด'],ru:['Меню','Закрыть'],he:['תפריט','סגירה'],fr:['Menu','Fermer'],de:['Menü','Schließen']};
   const t=document.querySelector('.menu-toggle');
   const n=document.querySelector('.site-nav');
 

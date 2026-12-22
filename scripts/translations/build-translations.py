@@ -64,6 +64,9 @@ def rewrite_url(url, rel, code):
     return '../' + url if not url.startswith('./') else '../' + url[2:]
 
 
+OPTION = re.compile(r'<option>([^<]*)</option>')
+
+
 def localise(text, rel, code, table, missing):
     info = LANGUAGES[code]
     depth = len(rel.split('/')) if rel else 0
@@ -74,6 +77,9 @@ def localise(text, rel, code, table, missing):
         value = table.get(key)
         if value is None: missing.append(key)
         return value
+    # A drop-down choice without its own value sends its visible words; keep
+    # what the school receives in English whatever language the page shows.
+    text = OPTION.sub(lambda m: f'<option value="{m.group(1).replace(chr(34), "&quot;")}">{m.group(1)}</option>', text)
     text, _ = segments.apply(text, lookup)
 
     text = URL_ATTRS.sub(lambda m: m.group(1) + rewrite_url(m.group(2), rel, code) + m.group(3), text)
