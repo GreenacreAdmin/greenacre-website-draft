@@ -194,9 +194,9 @@ After deployment, inspect the actual GitHub Pages URL and the affected nested pa
 
 ## 12. Secondary family resources
 
-The Secondary page banner links to `academics/secondary-information/` and `academics/secondary-start-of-year/`. Both resources are served directly from the website and retain the shared navigation and footer. They no longer embed or fetch Google Apps Script deployments.
+The Secondary page banner ("Parent Information 2026/27") is the only link to `academics/secondary-information/`. The school also shares that link directly with families. It is hidden on purpose: `noindex, nofollow`, not in the sitemap or menu, and English only (`ENGLISH_ONLY` in `scripts/translations/languages.py`; George, 22 Dec 2026). Since 22 Dec 2026 it uses the standard page design (page banner, Key Information cards and tables) with its own `assets/pages/academics-secondary-information.css`; its banner trail is written by hand because `build-shared.py` skips it. Term dates, holidays and club prices are not repeated there: it links to Calendar & Term Dates and Current Clubs instead.
 
-Edit guide content in its HTML page. The presentation content and its controls are in the inline script in its HTML page; keep all 35 slides and keyboard controls working. Their styles are scoped to `#secondary-resource` in `assets/secondary-guide.css` and `assets/secondary-presentation.css` so they do not affect the shared navigation. Keep dates, tutor assignments, contact details and club arrangements current when updating these resources.
+`academics/secondary-start-of-year/` (the start-of-year presentation) is linked from nowhere. Its content and controls are in the inline script in its HTML page; keep all 35 slides and keyboard controls working. Its styles are scoped to `#secondary-resource` in `assets/secondary-presentation.css`. Keep dates, tutor assignments, contact details and club arrangements current when updating these resources.
 
 ## Fees and calendar PDF viewer
 

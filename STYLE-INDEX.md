@@ -397,4 +397,4 @@ See `STYLE-MAP.md` for the repository-wide technical map of every class currentl
 
 ## 25. Live Secondary parent resources
 
-`academics/secondary-information/index.html` and `academics/secondary-start-of-year/index.html` use the shared Greenacre header, hero and footer, with `assets/site-resources.css` and `assets/secondary-parent-resources.css` framing the unchanged external Apps Script applications. These are unlisted, noindex pages; keep them out of public navigation and the sitemap. The former static draft parent page redirects to the live information wrapper.
+`academics/secondary-information/index.html` uses the standard inner-page design (page-base.css, site.css and `assets/pages/academics-secondary-information.css`). `academics/secondary-start-of-year/index.html` keeps its own presentation styles (`assets/secondary-presentation.css`). Both are unlisted, noindex, English-only pages; keep them out of public navigation and the sitemap. The former static draft parent page redirects to the information page.
