@@ -1,9 +1,12 @@
 /* Loaded only on the translated copies of the site (th/, ru/, he/, fr/, de/). */
 
-/* Comfortaa has Latin and Russian letters; Thai and Hebrew letters come from Mitr and Rubik,
+/* Comfortaa has Latin letters; Thai and Hebrew letters come from Mitr and Rubik,
    letter by letter, so English names and numbers keep the site's own font. */
 :lang(th) body, :lang(th) body *:not(svg):not(svg *){font-family:"Comfortaa","Mitr",sans-serif!important}
 :lang(he) body, :lang(he) body *:not(svg):not(svg *){font-family:"Comfortaa","Rubik",sans-serif!important}
+/* Comfortaa draws several Russian letters in a handwritten style (п, т, д read as n, m, g):
+   Russian pages use Nunito, a rounded font with ordinary Russian letters, throughout. */
+:lang(ru) body, :lang(ru) body *:not(svg):not(svg *){font-family:"Nunito",sans-serif!important}
 /* Thai tone marks sit above and below the line: give lines a little more room. */
 :lang(th) body{line-height:1.75}
 /* Mitr's regular weight looks bold next to Comfortaa: running text uses its light weight. */
