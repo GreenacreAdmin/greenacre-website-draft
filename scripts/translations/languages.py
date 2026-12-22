@@ -32,6 +32,9 @@ TRANSLATED = [code for code in LANGUAGES if code != 'en']
 
 # Pages that stay English only (unlisted Secondary parent resources, with slides inside a script).
 ENGLISH_ONLY = {'academics/secondary-information', 'academics/secondary-start-of-year'}
+# Whole sections that stay English only, with every page under them (George, 22 Dec 2026: Work With Us and
+# every job advert, now and future, because English is not optional for candidates).
+ENGLISH_ONLY_SECTIONS = {'work-with-us'}
 # Pages rewritten every evening from GreenSIMS: new or changed wording shows in English until translated.
 FROM_GREENSIMS = {'eca', 'documents/lunch-menu'}
 
@@ -46,7 +49,7 @@ def aliases():
 
 def is_translated_page(rel):
     """rel is the English page folder ('' for the homepage)."""
-    return rel is not None and rel not in ENGLISH_ONLY and rel not in aliases() and rel.split('/')[0] not in TRANSLATED
+    return rel is not None and rel not in ENGLISH_ONLY and rel.split('/')[0] not in ENGLISH_ONLY_SECTIONS and rel not in aliases() and rel.split('/')[0] not in TRANSLATED
 
 
 def page_url(code, rel, root):
