@@ -1,8 +1,8 @@
 name: Update website from GreenSIMS
 
 # Every evening at 19:00 Bangkok (after GreenSIMS's 18:00 release) this reads the
-# GreenSIMS website feed and updates the clubs, lunch menu, Our Team and calendar
-# pages, then publishes them. GreenSIMS is the only place to change these:
+# GreenSIMS website feed and updates the clubs, lunch menu and Our Team pages,
+# then publishes them. The calendar is switched off for now and kept by hand. GreenSIMS is the only place to change these:
 # edits made here by hand are replaced the next evening. Fees and vacancies are
 # not part of this and stay manual.
 #
