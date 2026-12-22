@@ -4,13 +4,20 @@
   const project=new URL('../',scriptURL).pathname;
   const links=document.querySelectorAll('[data-path]');
 
-  links.forEach(a=>a.href=project+(a.dataset.path||''));
-
   let current=location.pathname;
   if(project!=='/'&&current.startsWith(project)){
     current=current.slice(project.length);
   }else{
     current=current.replace(/^\//,'');
+  }
+
+  // Language versions (th/, ru/, he/, fr/, de/): their links were already pointed at the
+  // same language by scripts/translations/build-translations.py, so leave them as they are.
+  const language=current.match(/^(th|ru|he|fr|de)(\/|$)/);
+  if(language){
+    current=current.slice(language[0].length);
+  }else{
+    links.forEach(a=>a.href=project+(a.dataset.path||''));
   }
 
   current=current.replace(/^\/+|\/+$/g,'');

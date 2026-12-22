@@ -1,14 +1,14 @@
 /* Loaded only on the translated copies of the site (th/, ru/, he/, fr/, de/). */
 
-/* Comfortaa has Latin and Russian letters; Thai and Hebrew letters come from Mitr and Rubik,
-   letter by letter, so English names and numbers keep the site's own font. */
-:lang(th) body, :lang(th) body *:not(svg):not(svg *){font-family:"Comfortaa","Mitr",sans-serif!important}
-:lang(he) body, :lang(he) body *:not(svg):not(svg *){font-family:"Comfortaa","Rubik",sans-serif!important}
+/* Thai and Hebrew letters come from "Greenacre Thai" and "Greenacre Hebrew" (defined in site.css),
+   letter by letter, so English names and numbers keep the site's own Comfortaa. */
+:lang(th) body, :lang(th) body *:not(svg):not(svg *){font-family:"Comfortaa","Greenacre Thai",sans-serif!important}
+:lang(he) body, :lang(he) body *:not(svg):not(svg *){font-family:"Comfortaa","Greenacre Hebrew",sans-serif!important}
+/* Comfortaa draws several Russian letters in a handwritten style (п, т, д read as n, m, g):
+   Russian pages use Nunito, a rounded font with ordinary Russian letters, throughout. */
+:lang(ru) body, :lang(ru) body *:not(svg):not(svg *){font-family:"Nunito",sans-serif!important}
 /* Thai tone marks sit above and below the line: give lines a little more room. */
 :lang(th) body{line-height:1.75}
-/* Mitr's regular weight looks bold next to Comfortaa: running text uses its light weight. */
-:lang(th) :is(p,li,td,dd,label,blockquote,figcaption,input,select,textarea):not(:is(h1,h2,h3,h4,strong,b,th) *){font-weight:300}
-:lang(th) :is(p,li,td,dd,label) :is(strong,b){font-weight:500}
 
 .translation-note{background:color-mix(in srgb, var(--shell-green) 55%, #fff);border-top:1px solid rgba(23,34,24,.1)}
 .translation-note p{width:min(calc(100% - 46px),1300px);margin:0 auto;padding:12px 0;font-size:.85rem;line-height:1.5;color:var(--shell-ink)}
