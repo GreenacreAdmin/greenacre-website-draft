@@ -1,17 +1,19 @@
 /* Loaded only on the translated copies of the site (th/, ru/, he/, fr/, de/). */
 
-/* Comfortaa has Latin letters; Thai and Hebrew letters come from Mitr and Rubik,
-   letter by letter, so English names and numbers keep the site's own font. */
-:lang(th) body, :lang(th) body *:not(svg):not(svg *){font-family:"Comfortaa","Mitr",sans-serif!important}
-:lang(he) body, :lang(he) body *:not(svg):not(svg *){font-family:"Comfortaa","Rubik",sans-serif!important}
+/* Thai and Hebrew letters come from Mitr and Rubik (assets/fonts/), letter by letter, so English
+   names and numbers keep the site's own Comfortaa. Each has a light face for ordinary text and one
+   medium face for every bolder weight: their bold faces look much heavier than Comfortaa's. */
+@font-face{font-family:"Greenacre Thai";src:url(fonts/mitr-300-thai.woff2) format("woff2");font-weight:100 499;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Greenacre Thai";src:url(fonts/mitr-400-thai.woff2) format("woff2");font-weight:500 900;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Greenacre Hebrew";src:url(fonts/rubik-400-hebrew.woff2) format("woff2");font-weight:100 499;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Greenacre Hebrew";src:url(fonts/rubik-500-hebrew.woff2) format("woff2");font-weight:500 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:lang(th) body, :lang(th) body *:not(svg):not(svg *){font-family:"Comfortaa","Greenacre Thai",sans-serif!important}
+:lang(he) body, :lang(he) body *:not(svg):not(svg *){font-family:"Comfortaa","Greenacre Hebrew",sans-serif!important}
 /* Comfortaa draws several Russian letters in a handwritten style (п, т, д read as n, m, g):
    Russian pages use Nunito, a rounded font with ordinary Russian letters, throughout. */
 :lang(ru) body, :lang(ru) body *:not(svg):not(svg *){font-family:"Nunito",sans-serif!important}
 /* Thai tone marks sit above and below the line: give lines a little more room. */
 :lang(th) body{line-height:1.75}
-/* Mitr's regular weight looks bold next to Comfortaa: running text uses its light weight. */
-:lang(th) :is(p,li,td,dd,label,blockquote,figcaption,input,select,textarea):not(:is(h1,h2,h3,h4,strong,b,th) *){font-weight:300}
-:lang(th) :is(p,li,td,dd,label) :is(strong,b){font-weight:500}
 
 .translation-note{background:color-mix(in srgb, var(--shell-green) 55%, #fff);border-top:1px solid rgba(23,34,24,.1)}
 .translation-note p{width:min(calc(100% - 46px),1300px);margin:0 auto;padding:12px 0;font-size:.85rem;line-height:1.5;color:var(--shell-ink)}

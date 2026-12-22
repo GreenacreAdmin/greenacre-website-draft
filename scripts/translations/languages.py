@@ -8,10 +8,16 @@ import json
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# Menu order (George, 22 Dec 2026): English, French, German, Thai, Russian, then Hebrew last.
 LANGUAGES = {
     'en': {'name': 'English', 'short': 'EN', 'dir': 'ltr', 'locale': 'en_GB', 'choose': 'Choose language'},
+    'fr': {'name': 'Français', 'short': 'FR', 'dir': 'ltr', 'locale': 'fr_FR', 'choose': 'Choisir la langue',
+           'note': 'Cette page est traduite de l’anglais. En cas de différence, la version anglaise fait foi.',
+           'read_english': 'Lire en anglais'},
+    'de': {'name': 'Deutsch', 'short': 'DE', 'dir': 'ltr', 'locale': 'de_DE', 'choose': 'Sprache wählen',
+           'note': 'Diese Seite wurde aus dem Englischen übersetzt. Bei Abweichungen gilt die englische Fassung.',
+           'read_english': 'Auf Englisch lesen'},
     'th': {'name': 'ไทย', 'short': 'TH', 'dir': 'ltr', 'locale': 'th_TH', 'choose': 'เลือกภาษา',
-           'font': 'Mitr:wght@300;400;500;600',
            'note': 'หน้านี้แปลจากภาษาอังกฤษ หากข้อความใดไม่ตรงกัน ให้ยึดฉบับภาษาอังกฤษเป็นหลัก',
            'read_english': 'อ่านฉบับภาษาอังกฤษ'},
     'ru': {'name': 'Русский', 'short': 'RU', 'dir': 'ltr', 'locale': 'ru_RU', 'choose': 'Выбрать язык',
@@ -19,15 +25,8 @@ LANGUAGES = {
            'note': 'Эта страница переведена с английского. Если что-то расходится, верной считается английская версия.',
            'read_english': 'Читать на английском'},
     'he': {'name': 'עברית', 'short': 'HE', 'dir': 'rtl', 'locale': 'he_IL', 'choose': 'בחירת שפה',
-           'font': 'Rubik:wght@400;500;600;700',
            'note': 'דף זה תורגם מאנגלית. אם יש אי-התאמה, הנוסח האנגלי הוא הקובע.',
            'read_english': 'לקריאה באנגלית'},
-    'fr': {'name': 'Français', 'short': 'FR', 'dir': 'ltr', 'locale': 'fr_FR', 'choose': 'Choisir la langue',
-           'note': 'Cette page est traduite de l’anglais. En cas de différence, la version anglaise fait foi.',
-           'read_english': 'Lire en anglais'},
-    'de': {'name': 'Deutsch', 'short': 'DE', 'dir': 'ltr', 'locale': 'de_DE', 'choose': 'Sprache wählen',
-           'note': 'Diese Seite wurde aus dem Englischen übersetzt. Bei Abweichungen gilt die englische Fassung.',
-           'read_english': 'Auf Englisch lesen'},
 }
 TRANSLATED = [code for code in LANGUAGES if code != 'en']
 
