@@ -64,6 +64,27 @@ def rewrite_url(url, rel, code):
     return '../' + url if not url.startswith('./') else '../' + url[2:]
 
 
+TERM = re.compile(r'(\d{4}-\d{2}) Term (\d)')
+
+
+def new_term(key, table):
+    """The clubs pages name the term ("2026-27 Term 2 Clubs"); when GreenSIMS moves to a new
+    term, reuse the translation of the same words for the old term, with the new year and number."""
+    m = TERM.search(key)
+    if not m: return None
+    shape = TERM.sub('#', key)
+    for old, text in table.items():
+        o = TERM.search(old)
+        if not o or TERM.sub('#', old) != shape or text.count(o.group(1)) != 1: continue
+        rest = text.replace(o.group(1), '\0')
+        if len(re.findall(r'(?<!\d)' + o.group(2) + r'(?!\d)', rest)) != 1: continue
+        rest = re.sub(r'(?<!\d)' + o.group(2) + r'(?!\d)', m.group(2), rest)
+        rest = re.sub(r'\b1e\b', '1er', re.sub(r'\b([2-9])er\b', r'\1e', rest))  # French ordinals
+        rest = re.sub(r'\bво ([13-9])-м\b', r'в \1-м', re.sub(r'\bв 2-м\b', 'во 2-м', rest))  # Russian во/в
+        return rest.replace('\0', m.group(1))
+    return None
+
+
 OPTION = re.compile(r'<option>([^<]*)</option>')
 
 
@@ -75,6 +96,7 @@ def localise(text, rel, code, table, missing):
 
     def lookup(key):
         value = table.get(key)
+        if value is None: value = new_term(key, table)
         if value is None: missing.append(key)
         return value
     # A drop-down choice without its own value sends its visible words; keep

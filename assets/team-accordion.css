@@ -8,7 +8,7 @@
 .staff-disclosure > summary::marker { content:''; }
 .staff-disclosure > summary h3 { margin:0; padding:0; font-size:19px; line-height:1.4; color:var(--green-dark); font-weight:700; }
 .staff-chevron { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:var(--green-soft); }
-.staff-chevron::after { content:''; display:block; width:7px; height:7px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform .16s ease; }
+.staff-chevron::after { content:''; display:block; width:7px; height:7px; border-inline-end:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform .16s ease; }
 .staff-disclosure[open] > summary { background:var(--green-wash); }
 .staff-disclosure[open] > summary .staff-chevron { background:var(--green-dark); color:white; }
 .staff-disclosure[open] > summary .staff-chevron::after { transform:translateY(2px) rotate(225deg); }
