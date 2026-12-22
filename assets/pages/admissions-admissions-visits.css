@@ -97,3 +97,4 @@ linear-gradient(35deg,var(--green-pale),var(--sand));display:flex;align-items:ce
 @media(max-width:850px){.enquiry-grid{grid-template-areas:"intro" "form" "photo";gap:24px}}
 @media(min-width:851px){.enquiry-form{align-self:stretch;grid-template-rows:auto auto auto 1fr auto auto}.enquiry-form .msg{display:flex;flex-direction:column}.enquiry-form .msg textarea{flex:1}}
 @media(max-width:850px){.enquiry-grid{grid-template-columns:1fr}}
+.enquiry-note{margin:0;font-size:.88rem;color:var(--green-mid)}.enquiry-note a{color:var(--green-dark);font-weight:700}
