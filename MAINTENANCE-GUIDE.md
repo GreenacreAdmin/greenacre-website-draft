@@ -251,12 +251,13 @@ Most of the site is not tied to a year, but these parts are. Work through them o
 
 1. **Fees:** replace `assets/documents/fees-2026-27.pdf` with the new year's PDF (rename it for the new year, update every link to it, its `originals.json` entry and its built-in title; see Fees and calendar PDF viewer). Check the fees wording on `admissions/fees/` and `admissions/faqs/`.
 2. **Calendar:** make the new year's `scripts/calendar/calendar-<year>.json`, build its PDF with `build-calendar.py`, and point `documents/calendar/` and `parent-information/calendar-term-dates/` at it. Replace the "School Calendar 2027/28" coming-soon card with the year after.
-3. **Lunch menu:** the new year's menu comes from GreenSIMS by itself, and its PDF is rebuilt from the page each time it changes. Nothing to replace by hand.
-4. **Year numbers in text:** search the English pages for the old year (for example `2026/27` and `2026-27`) and update each one: learning pages, Key information, Calendar and term dates, Clubs and ECAs.
-5. **Secondary Parent Information** (`academics/secondary-information/`): refresh the whole page for the new year, and the "Parent Information" button label on the Secondary page.
-6. **Footer logos:** check the accreditation logos are still right (for example the ISQM "candidate school" logo once the school is accredited). They are in `partials/footer.html`; run `build-shared.py` after a change.
-7. **Jobs:** remove any filled jobs (see Job vacancies).
+3. **Year numbers in text:** search the English pages for the old year (for example `2026/27` and `2026-27`) and update each one: learning pages, Key information, Calendar and term dates, Clubs and ECAs.
+4. **Secondary Parent Information** (`academics/secondary-information/`): refresh the whole page for the new year, and the "Parent Information" button label on the Secondary page.
+5. **Footer logos:** check the accreditation logos are still right (for example the ISQM "candidate school" logo once the school is accredited). They are in `partials/footer.html`; run `build-shared.py` after a change.
+6. **Jobs:** remove any filled jobs (see Job vacancies).
+7. **Translations:** every changed English line needs its five translations (see Other languages), then run all the checks in section 10.
 
-8. **Translations:** every changed English line needs its five translations (see Other languages), then run all the checks in section 10.
+No yearly change needed:
 
-No yearly change needed: the enquiry form's "Hoped-for start" choices are the next three term starts (January, April, August), worked out from today's date by `assets/enquiry-form.js`. If the term start months ever change, edit `TERM_MONTHS` there.
+- **Lunch menu:** the page and its PDF (`assets/documents/lunch-menu.pdf`) both come from GreenSIMS's lunch menu, and the PDF is remade every time the menu changes. They are right as long as the menu in GreenSIMS is right.
+- The enquiry form's "Hoped-for start" choices are the next three term starts (January, April, August), worked out from today's date by `assets/enquiry-form.js`. If the term start months ever change, edit `TERM_MONTHS` there.
