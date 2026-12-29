@@ -7,7 +7,7 @@ Before creating a new component, inspect the current source and reuse an existin
 ## 1. Typography
 
 Primary shared file:
-the "Typography" section of `assets/site.css`
+The "Typography" section of `assets/site.css`
 
 Typography hierarchy:
 - `h1` - page title
@@ -25,7 +25,7 @@ Fonts currently used:
 - Roboto - selected footer-detail use
 
 Related safeguards:
-the "Formatting safeguards" section of `assets/site.css`
+The "Formatting safeguards" section of `assets/site.css`
 
 Do not introduce page-specific typography unless an existing hierarchy genuinely cannot express the content.
 
@@ -56,18 +56,18 @@ Behaviour:
 - current parent section receives `.nav-section-current`
 
 Important ownership:
-`site-header-styles.css` contains the base header appearance and mobile layout.
+The "Header: base and mobile layout" section of `site.css` (was `site-header-styles.css`) contains the base header appearance and mobile layout.
 
 The "Navigation: desktop dropdowns" section of `assets/site.css` contains the desktop dropdown visibility/transition behaviour.
 
-`stage25-header-uniform.css` is an override layer which deliberately forces the final compact header/logo dimensions. Its dimensions override earlier values in `site-header-styles.css`.
+The "Header: final compact dimensions" section of `site.css` (was `stage25-header-uniform.css`) is an override layer which deliberately forces the final compact header/logo dimensions. Its dimensions override earlier values in the "Header: base and mobile layout" section of `site.css` (was `site-header-styles.css`).
 
 Do not create a second navigation implementation.
 
 ## 3. Heroes and section headings
 
 Primary file:
-the "Inner-page banner" section of `assets/site.css`
+The "Inner-page banner" section of `assets/site.css`
 
 Common classes:
 - `.page-hero`
@@ -83,7 +83,7 @@ The homepage hero is bespoke and remains primarily defined in `index.html`.
 ## 4. Core layout
 
 Primary shared file:
-the "Components" section of `assets/site.css`
+The "Components" section of `assets/site.css`
 
 Reusable layout:
 - `.wrap` - normal content width, though some page-local definitions remain
@@ -98,7 +98,7 @@ Prefer these before creating a new generic grid.
 The website has several semantic card types whose base structures often originate in page-local CSS.
 
 Their common visual family is imposed principally by:
-the "Formatting safeguards" section of `assets/site.css`
+The "Formatting safeguards" section of `assets/site.css`
 
 The shared card selector includes:
 - `.cards > .card`
@@ -126,14 +126,14 @@ Semantic card families include:
 - `.step`
 - `.resource-card`
 
-Do not assume all these classes are defined in `site-components.css`. Many originate in page-local CSS and receive common appearance through `formatting-safeguards.css`.
+Do not assume all these classes are defined in the "Components" section of `site.css` (was `site-components.css`). Many originate in page-local CSS and receive common appearance through the "Formatting safeguards" section of `site.css` (was `formatting-safeguards.css`).
 
 Before creating a new card, choose an existing semantic type where possible.
 
 ## 6. Buttons and links
 
 Primary shared file:
-the "Components" section of `assets/site.css`
+The "Components" section of `assets/site.css`
 
 Component-style links:
 - `.action`
@@ -145,14 +145,14 @@ Specialist link types:
 - `.policy-link`
 - `.bullet-links`
 
-Ordinary links inside body content receive the shared Greenacre inline-link rule from `site-components.css`.
+Ordinary links inside body content receive the shared Greenacre inline-link rule from the "Components" section of `site.css` (was `site-components.css`).
 
 Navigation and footer links have their own component styling and should not inherit ordinary body-link appearance.
 
 ## 7. Keyboard focus
 
 Primary file:
-the "Components" section of `assets/site.css`
+The "Components" section of `assets/site.css`
 
 Global interactive controls use `:focus-visible`.
 
@@ -167,20 +167,20 @@ Shared files:
 - the "Components" section of `assets/site.css`
 - the "Photo frames" section of `assets/site.css`
 
-`current-school-photos.css` owns the final geometry and cropping of ordinary content photography. Standard content-photo frames are responsive 3:2 containers using `object-fit: cover`.
+The "Content photos" section of `site.css` (was `current-school-photos.css`) owns the final geometry and cropping of ordinary content photography. Standard content-photo frames are responsive 3:2 containers using `object-fit: cover`.
 
 The homepage has its own image compositions and is excluded from this rule. The Head of School portrait and full-width swimming-pool image are deliberate exceptions.
 
-`site-components.css` provides the reusable `.photo` container.
+The "Components" section of `site.css` (was `site-components.css`) provides the reusable `.photo` container.
 
-`stage11-photo-system.css` primarily controls the development photography system:
+The "Photo frames: shared treatment" section of `site.css` (was `stage11-photo-system.css`) primarily controls the development photography system:
 - temporary blur treatment
 - replacement stamps
 - review markers
 
-Page-specific classes such as `.photo-plan` and `.temp-photo` provide layout hooks, but their ordinary content-photo dimensions are overridden by `current-school-photos.css`. Specialist compositions may opt out explicitly.
+Page-specific classes such as `.photo-plan` and `.temp-photo` provide layout hooks, but their ordinary content-photo dimensions are overridden by the "Content photos" section of `site.css` (was `current-school-photos.css`). Specialist compositions may opt out explicitly.
 
-Therefore `stage11-photo-system.css` should not be treated as the owner of all website photography.
+Therefore the "Photo frames: shared treatment" section of `site.css` (was `stage11-photo-system.css`) should not be treated as the owner of all website photography.
 
 Special media:
 - `.dofe-video` - embedded Duke of Edinburgh video
@@ -190,7 +190,7 @@ When final photographs arrive, preserve the established section composition unle
 ## 9. Footer
 
 Primary file:
-the "Footer" section of `assets/site.css`
+The "Footer" section of `assets/site.css`
 
 Classes:
 - `.site-footer`
@@ -313,12 +313,12 @@ Specialist components:
 
 These represent the seven Early Years learning areas.
 
-The card receives part of its shared visual treatment from `formatting-safeguards.css`.
+The card receives part of its shared visual treatment from the "Formatting safeguards" section of `site.css` (was `formatting-safeguards.css`).
 
 ## 18. Design-variety layer
 
 File:
-the "Section variety" section of `assets/site.css`
+The "Section variety" section of `assets/site.css`
 
 This is not a general global stylesheet.
 
@@ -381,11 +381,9 @@ Before adding anything new:
 
 The goal is controlled evolution of the established site rather than continued redesign.
 
-## 22. Exhaustive technical component map
+## 22. Finding where a class is styled
 
-See `STYLE-MAP.md` for the repository-wide technical map of every class currently used in HTML, where it is used, where its CSS is defined, JavaScript-controlled states, multi-file definitions and possible legacy/orphan selectors.
-
-`STYLE-INDEX.md` explains the design system semantically. `STYLE-MAP.md` provides the exact technical lookup.
+`STYLE-INDEX.md` explains the design system. To find where a class is styled, search `assets/site.css`, `assets/page-base.css` and `assets/pages/` (the old machine-made `STYLE-MAP.md` is in `docs/history/` and out of date).
 
 ## 23. Document and ECA frames
 

@@ -2,7 +2,9 @@
 
 This guide covers routine content and layout maintenance for the Greenacre website. The site is maintained as static HTML, CSS and JavaScript. Routine changes do not require a framework, build process or dependency installation.
 
-Use `STYLE-INDEX.md` to choose an existing design pattern. Use `STYLE-MAP.md` to locate the HTML and CSS that control it.
+**Changing English wording:** every English change also needs Thai, Russian, Hebrew, French and German versions, or the site checks fail (see Other languages below). The easiest way is to ask Claude: name the page and the new words, and Claude updates all six languages and runs the checks.
+
+Use `STYLE-INDEX.md` to choose an existing design pattern. Old one-off audits and notes from October 2026 are in `docs/history/`.
 
 ### Site structure (October 2026)
 
@@ -213,12 +215,12 @@ The calendar is kept by hand: it is not connected to GreenSIMS (switched off 20 
 This is the agreed layout for every future job. Do not redesign it per job.
 
 - `work-with-us/index.html` has a "Current vacancies" section at the top. Each open job is one `<article class="vacancy-card">` (title, one-sentence summary in the posting's own words, chips for start date and full/part time, a "View job details" button). No salary chip on the card; the salary is on the job page.
-- Each job has its own page at `work-with-us/<job-name>/index.html`. Copy `secondary-science-teacher/` (or the newest job page) and change the words, the "At a glance" box and the `job-data` JobPosting script in the head (title, description, datePosted, salary). The breadcrumb is added by `scripts/build-shared.py`.
-- The PDF is not the posting George sends as is. Rebuild it from a print template: copy `scripts/vacancies/secondary-science-teacher.html`, use the same words as the job page, print it with Chrome to `assets/documents/vacancy-<job-name>.pdf` (A4, no margins, background graphics on), check the page break, and add the file to `assets/documents/originals.json`.
+- Each job has its own page at `work-with-us/<job-name>/index.html`. Copy the newest job page (or, if none is open, the Secondary Science Teacher page from git history, removed 29 Dec 2026) and change the words, the "At a glance" box and the `job-data` JobPosting script in the head (title, description, datePosted, salary). The breadcrumb is added by `scripts/build-shared.py`.
+- The PDF is not the posting George sends as is. Rebuild it from a print template: copy `scripts/vacancies/secondary-science-teacher.html` (kept as the template), use the same words as the job page, print it with Chrome to `assets/documents/vacancy-<job-name>.pdf` (A4, no margins, background graphics on), check the page break, and add the file to `assets/documents/originals.json`.
 - Applications go to `recruitment@greenacre.ac.th`. There is no closing date: George asks for a job to be removed when it is filled.
 - Keep wording close to George's posting; list any wording changes for him. No em or en dashes on the site.
 
-To remove a filled job: delete its card, its `work-with-us/<job-name>/` folder, its PDF and its `originals.json` entry, then run the checks (`update-search-metadata.py` also refreshes `sitemap.xml`). Keep the vacancies section itself. With no cards left it shows "No vacancies at the moment" with the recruitment email by itself. `scripts/check-site.py` fails if a job page is left without a card.
+To remove a filled job: delete its card, its `work-with-us/<job-name>/` folder, its PDF and its `originals.json` entry, then run the checks (`update-search-metadata.py` also refreshes `sitemap.xml`). Keep the vacancies section itself. With no cards left it shows "No positions advertised at the moment" and an invitation to send a CV to the recruitment email, by itself. `scripts/check-site.py` fails if a job page is left without a card.
 
 ## Pages updated from GreenSIMS (December 2026)
 
@@ -242,3 +244,20 @@ The site also comes in Thai (`th/`), Russian (`ru/`), Hebrew (`he/`, right to le
 - Words made by page scripts (menu button, club counts, "Expand all", the enquiry form's messages, the PDF viewer and the testimonial pause button) have a small dictionary per language inside each script.
 - Styles use start/end (logical) properties rather than left/right, so Hebrew mirrors automatically. Write new CSS the same way, for example `margin-inline-start` rather than `margin-left`. Hebrew-only fixes go in `assets/translations.css`.
 - `scripts/check-site.py` runs `build-translations.py --check`.
+
+## New school year checklist (each summer, before September)
+
+Most of the site is not tied to a year, but these parts are. Work through them once the next year's documents are ready (the clubs term and lunch menu follow GreenSIMS by themselves):
+
+1. **Fees:** replace `assets/documents/fees-2026-27.pdf` with the new year's PDF (rename it for the new year, update every link to it, its `originals.json` entry and its built-in title; see Fees and calendar PDF viewer). Check the fees wording on `admissions/fees/` and `admissions/faqs/`.
+2. **Calendar:** make the new year's `scripts/calendar/calendar-<year>.json`, build its PDF with `build-calendar.py`, and point `documents/calendar/` and `parent-information/calendar-term-dates/` at it. Replace the "School Calendar 2027/28" coming-soon card with the year after.
+3. **Lunch menu:** if the school issues a new menu PDF, replace `lunch-menu-<year>.pdf` and its smaller copy `lunch-menu-<year>-web.pdf` (the lunch links use the smaller copy), with `originals.json` updated.
+4. **Year numbers in text:** search the English pages for the old year (for example `2026/27` and `2026-27`) and update each one: learning pages, Key information, Calendar and term dates, Clubs and ECAs.
+5. **Secondary Parent Information** (`academics/secondary-information/`): refresh the whole page for the new year, and the "Parent Information" button label on the Secondary page.
+6. **Footer logos:** check the accreditation logos are still right (for example the ISQM "candidate school" logo once the school is accredited). They are in `partials/footer.html`; run `build-shared.py` after a change.
+7. **Jobs:** remove any filled jobs (see Job vacancies).
+
+No yearly change needed: the enquiry form's "Hoped-for start" choices are the next three term starts (January, April, August), worked out from today's date by `assets/enquiry-form.js`. If the term start months ever change, edit `TERM_MONTHS` there.
+
+8. **Translations:** every changed English line needs its five translations (see Other languages), then run all the checks in section 10.
+
