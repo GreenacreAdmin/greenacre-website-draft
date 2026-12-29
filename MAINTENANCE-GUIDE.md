@@ -15,6 +15,8 @@ Use `STYLE-INDEX.md` to choose an existing design pattern. Use `STYLE-MAP.md` to
 
 ## 1. Safe working process
 
+Every pull request and every change to `main` runs the site checks automatically (`.github/workflows/site-checks.yml`, George, 29 Dec 2026). Do not merge a pull request with a red cross. If a change on `main` fails, the run opens an issue, which GitHub emails to the repository owner.
+
 1. Work only in the confirmed Greenacre repository.
 2. Confirm the current branch, commit and working-tree state before editing:
 
