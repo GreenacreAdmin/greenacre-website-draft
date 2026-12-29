@@ -26,10 +26,10 @@ jobs:
         # metadata and the language versions. It must leave nothing to update.
         run: |
           set -o pipefail
-          python3 scripts/check-site.py 2>&1 | tee checks.txt
+          python3 scripts/check-site.py 2>&1 | tee "$RUNNER_TEMP/checks.txt"
           if [ -n "$(git status --porcelain -- . ':!**/__pycache__/**')" ]; then
-            echo "The checks had to update these files, so they were out of step:" | tee -a checks.txt
-            git status --porcelain -- . ':!**/__pycache__/**' | tee -a checks.txt
+            echo "The checks had to update these files, so they were out of step:" | tee -a "$RUNNER_TEMP/checks.txt"
+            git status --porcelain -- . ':!**/__pycache__/**' | tee -a "$RUNNER_TEMP/checks.txt"
             exit 1
           fi
       - name: Open an issue (emails the owner)
@@ -44,7 +44,7 @@ jobs:
             printf 'Change: %s\n' "${CHANGE%%$'\n'*}"
             echo
             echo '```'
-            tail -40 checks.txt
+            tail -40 "$RUNNER_TEMP/checks.txt"
             echo '```'
             echo
             echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
