@@ -199,9 +199,6 @@ def build_clubs(part):
 WEEKDAY = {1: ('mon', 'monday', 'Monday', 'food-bowl-steam'), 2: ('tue', 'tuesday', 'Tuesday', 'food-cooking-pot'),
            3: ('wed', 'wednesday', 'Wednesday', 'food-grains'), 4: ('thu', 'thursday', 'Thursday', 'food-bowl-food'),
            5: ('fri', 'friday', 'Friday', 'food-orange-slice')}
-# The menu printed in assets/documents/lunch-menu-2026-27*.pdf. Once GreenSIMS's menu differs from it,
-# the "original PDF" buttons are taken off the page so families never get an out-of-date menu.
-PDF_MENU_SHA256 = '20a2c4e68cfb9aa1245c3e1924403ba7f797fa6302131b462b31fa3549dd54e4'
 ICON = '<svg class="lunch-icon" aria-hidden="true" focusable="false"><use href="#{}"/></svg>'
 
 
@@ -209,7 +206,7 @@ def number_words(n):
     return ['', 'one', 'two', 'three', 'four'][n] if n < 5 else str(n)
 
 
-def build_lunch(part):
+def build_lunch(part, build_pdf):
     path = 'documents/lunch-menu/index.html'
     weeks = sorted(part.get('weeks') or [], key=lambda w: w.get('week', 0))
     name = (part.get('name') or '').strip()
@@ -268,14 +265,19 @@ def build_lunch(part):
                     f'<p>{esc(note)}</p></aside>')
         out += '</div></div></section>\n'
     new = replace_between(source, '<section class="page-hero">', '<section class="resource-section lunch-original">', out, path)
-    menu_hash = hashlib.sha256(json.dumps({'weeks': part['weeks'], 'note': part.get('note')}, sort_keys=True).encode()).hexdigest()
-    if menu_hash != PDF_MENU_SHA256:
-        new = re.sub(r'(<section class="resource-section lunch-original">.*?)<div class="resource-toolbar">.*?original PDF</a></div>', r'\1', new, count=1, flags=re.S)
-        new = new.replace('<p class="kicker">School office</p><h2>Menu documents &amp; enquiries</h2>', '<p class="kicker">School office</p><h2>Lunch enquiries</h2>')
     new = re.sub(r'<title>[^<|]*\|', f'<title>{esc(name)} |', new, count=1)
     new = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: f'{m.group(1)}{esc(lead)}"', new, count=1)
     if write_if_changed(path, new):
         notes.append('Lunch menu: updated.')
+        # The PDF is drawn from the page, so families always download the menu the website shows.
+        if not build_pdf:
+            notes.append('Lunch menu: PDF not rebuilt (--no-pdf).')
+            return
+        done = subprocess.run([sys.executable, str(ROOT / 'scripts/lunch/build-lunch-pdf.py')], capture_output=True, text=True)
+        if done.returncode:
+            problems.append(f'Lunch menu: the page was updated but its PDF could not be rebuilt: {(done.stderr or done.stdout).strip()[-400:]}')
+        else:
+            notes.append('Lunch menu: PDF rebuilt.')
 
 
 # --------------------------------------------------------------------------- Our Team
@@ -538,7 +540,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--feed', help='use this saved feed file instead of fetching')
     ap.add_argument('--no-photos', action='store_true', help='do not fetch staff photos')
-    ap.add_argument('--no-pdf', action='store_true', help='do not rebuild the calendar PDF')
+    ap.add_argument('--no-pdf', action='store_true', help='do not rebuild the lunch menu (or calendar) PDF')
     ap.add_argument('--today', help='YYYY-MM-DD (testing)')
     args = ap.parse_args()
     state = load_state()
@@ -557,7 +559,7 @@ def main():
     if feed.get('feed_version') != 1:
         sys.exit(f'GreenSIMS feed_version is {feed.get("feed_version")!r}, not 1. Nothing was changed; the website script needs updating.')
     today = date.fromisoformat(args.today) if args.today else datetime.now(BANGKOK).date()
-    for name, build in (('clubs', lambda p: build_clubs(p)), ('lunch_menu', lambda p: build_lunch(p))):
+    for name, build in (('clubs', lambda p: build_clubs(p)), ('lunch_menu', lambda p: build_lunch(p, not args.no_pdf))):
         # Only clubs and the lunch menu come from GreenSIMS. Switched off and kept by hand:
         # - calendar (George, 20 Dec 2026, until GreenSIMS's calendar is ready):
         #   ('calendar', lambda p: build_calendar(p, today, not args.no_pdf))

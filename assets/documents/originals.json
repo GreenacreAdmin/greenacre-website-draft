@@ -10,11 +10,5 @@
     "original_filename": "Built by scripts/calendar/build-calendar.py",
     "sha256": "a4507f3bad20aa6c24ccc0dcbf8a0fc96235decb6a0113ca1c8e5420f891b94b",
     "bytes": 272616
-  },
-  {
-    "file": "assets/documents/lunch-menu-2026-27.pdf",
-    "original_filename": "GIS 2 Week Menu 2026-2027 .pdf",
-    "sha256": "056e1beddf9db9ce19b9aa68057500a764cab9f49e9ed7fa84194b955606a178",
-    "bytes": 2937839
   }
 ]

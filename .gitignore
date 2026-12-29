@@ -2,3 +2,4 @@ scripts/calendar/calendar.html
 translations/todo-*
 __pycache__/
 *.pyc
+scripts/lunch/lunch-menu.html
