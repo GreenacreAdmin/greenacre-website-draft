@@ -1,0 +1,52 @@
+name: Site checks
+
+# Runs the site's own checks on every proposed change (pull request) and on
+# every change that reaches main, however it was made: by Claude, by the
+# nightly GreenSIMS update, or by an edit straight on GitHub or from a laptop
+# copy. A red cross on a pull request means: do not merge yet. If a change on
+# main fails, the run opens an issue, and GitHub emails the repository owner.
+# (George, 29 Dec 2026.)
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the site checks
+        # check-site.py also checks the shared header and footer, the search
+        # metadata and the language versions. It must leave nothing to update.
+        run: |
+          set -o pipefail
+          python3 scripts/check-site.py 2>&1 | tee checks.txt
+          if [ -n "$(git status --porcelain -- . ':!**/__pycache__/**')" ]; then
+            echo "The checks had to update these files, so they were out of step:" | tee -a checks.txt
+            git status --porcelain -- . ':!**/__pycache__/**' | tee -a checks.txt
+            exit 1
+          fi
+      - name: Open an issue (emails the owner)
+        if: failure() && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGE: ${{ github.event.head_commit.message }}
+        run: |
+          {
+            echo "A change that reached the live site did not pass the site checks. The site is still up, but a page, link or language version may be broken until it is fixed."
+            echo
+            printf 'Change: %s\n' "${CHANGE%%$'\n'*}"
+            echo
+            echo '```'
+            tail -40 checks.txt
+            echo '```'
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > body.md
+          gh issue create --repo "${{ github.repository }}" --title "Site checks failed on main ($(date -u +%d\ %b\ %Y))" --body-file body.md --assignee GreenacreAdmin || gh issue create --repo "${{ github.repository }}" --title "Site checks failed on main" --body-file body.md
