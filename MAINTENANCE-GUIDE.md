@@ -188,7 +188,7 @@ After deployment, inspect the actual GitHub Pages URL and the affected nested pa
 
 ## 11. Term clubs catalogue
 
-`eca/index.html` is rebuilt every evening from GreenSIMS (see "Pages updated from GreenSIMS" below): the club list, day counts and the term label ("2026-27 Term 1 Clubs") follow the newest clubs term in GreenSIMS. Change clubs in GreenSIMS, not in this HTML. Each club's activity colour comes from `scripts/greensims/club-activities.json` (club name to `care`, `thai`, `sport`, `music`, `nature`, `arts` or `thinking`); a club not listed there gets a colour guessed from its name, and the evening run says so.
+`eca/index.html` is rebuilt every evening from GreenSIMS (see "Pages updated from GreenSIMS" below): the club list, day counts and the term label ("2026-27 Term 1 Clubs") follow the newest clubs term in GreenSIMS. Change clubs in GreenSIMS, not in this HTML. Each club's group (its coloured tag and the Activity filter) is its category in GreenSIMS, shown under GreenSIMS's own name: Sport, Arts & Crafts, Performing Arts, Academic, Recreation or Childcare (George, 29 Dec 2026). To move a club to another group, change its category in GreenSIMS. Colours are set per category in `assets/term-clubs.css`; a category GreenSIMS adds later still shows, in grey, and the evening run says so until it is added to `CATEGORIES` in `scripts/greensims/update-from-greensims.py` and given a colour. New category names also need translating (the evening run's issue lists them).
 
 `assets/term-clubs.js` only filters the existing HTML by year, day and activity. Native `details` elements make descriptions available without JavaScript. The Friday collection note and the link from `learning/clubs-ecas/index.html` stay as they are.
 

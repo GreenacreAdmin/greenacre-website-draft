@@ -84,14 +84,21 @@ def save_state(state):
 # --------------------------------------------------------------------------- clubs
 
 DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday']
-ACTIVITY_LABEL = {'care': 'Early Years care', 'thai': 'Thai culture', 'sport': 'Sport & movement', 'music': 'Music',
-                  'nature': 'Nature', 'arts': 'Arts & crafts', 'thinking': 'Thinking & learning'}
-CATEGORY_ACTIVITY = {'Sporty': 'sport', 'Creative': 'arts', 'STEM': 'thinking', 'Calm & games': 'thinking',
-                     'Language & culture': 'thai', 'Academic': 'thinking'}
-KEYWORDS = [('care', r'childcare|\bcare\b'), ('thai', r'\bthai\b'), ('music', r'music|choir|band|guitar|ukulele'),
-            ('nature', r'garden|nature|plant|eco'),
-            ('sport', r'sport|swim|football|yoga|dance|fitness|rugby|basketball|tennis|netball|badminton|athletic|movement|martial|gymnast'),
-            ('arts', r'\bart\b|arts|draw|sketch|craft|mosaic|manga|cartoon|colour|paint|flower|bead|clay|origami|design')]
+# Each club's group is its category in GreenSIMS, shown under GreenSIMS's own name
+# (George, 29 Dec 2026). The key picks the colour in assets/term-clubs.css; the order
+# here is the order of the Activity filter. A category GreenSIMS adds later still
+# shows, in grey, and the evening run says so.
+CATEGORIES = {'Sport': 'sport', 'Arts & Crafts': 'arts', 'Performing Arts': 'performing',
+              'Academic': 'academic', 'Recreation': 'recreation', 'Childcare': 'care'}
+OTHER = 'Other'
+
+
+def club_category(item):
+    return (item.get('category') or '').strip() or OTHER
+
+
+def category_key(category):
+    return CATEGORIES.get(category) or re.sub(r'[^a-z0-9]+', '-', category.lower()).strip('-') or 'other'
 
 
 def club_title(raw):
@@ -100,17 +107,6 @@ def club_title(raw):
 
 def leader_name(raw):
     return re.sub(r'\b(Mr|Ms|Mrs|Miss|Dr)\.\s*', r'\1 ', (raw or '').strip())
-
-
-def club_activity(title, category, known):
-    if title in known:
-        return known[title]
-    if category in CATEGORY_ACTIVITY:
-        return CATEGORY_ACTIVITY[category]
-    for activity, pattern in KEYWORDS:
-        if re.search(pattern, title, re.I):
-            return activity
-    return 'thinking'
 
 
 def year_codes(years):
@@ -136,9 +132,10 @@ def price_label(raw):
     return f'THB {m.group(1)}' if m else (raw or '').strip()
 
 
-def club_html(item, known):
+def club_html(item):
     title = club_title(item['title'])
-    activity = club_activity(title, item.get('category'), known)
+    category = club_category(item)
+    activity = category_key(category)
     meta = f'<span>{esc(year_label(item["years"]))}</span>'
     if price_label(item.get('price')):
         meta += f'<span>{esc(price_label(item.get("price")))}</span>'
@@ -147,7 +144,7 @@ def club_html(item, known):
     leader = leader_name(item.get('leader'))
     teacher = f'<p class="club-teacher"><strong>Teacher:</strong> {esc(leader)}</p>' if leader else ''
     return (f'<details class="term-club club--{activity}" data-activity="{activity}" data-years="{",".join(year_codes(item["years"]))}">'
-            f'<summary><span class="club-summary"><span class="club-tag">{esc(ACTIVITY_LABEL[activity])}</span>'
+            f'<summary><span class="club-summary"><span class="club-tag">{esc(category)}</span>'
             f'<span class="club-name">{esc(title)}</span><span class="club-meta">{meta}</span></span>'
             f'<span class="club-toggle" aria-hidden="true">+</span></summary>'
             f'<div class="club-description">{teacher}{desc}</div></details>\n')
@@ -161,7 +158,6 @@ def build_clubs(part):
         problems.append('Clubs: the feed has no clubs or is incomplete; the clubs page was left as it was.')
         return
     source = (ROOT / path).read_text()
-    known = json.loads((HERE / 'club-activities.json').read_text())
     now = source.count('<details class="term-club')
     if len(items) < now / 2:
         problems.append(f'Clubs: the feed lists {len(items)} clubs but the page shows {now}; page kept. Check GreenSIMS.')
@@ -175,8 +171,13 @@ def build_clubs(part):
         name = DAYS[d - 1]
         sections += (f'<section class="clubs-day" data-day="{name}" aria-labelledby="clubs-{name}"><h2 id="clubs-{name}">'
                      f'{name.title()} <span class="day-count">{n} {"club" if n == 1 else "clubs"}</span></h2><div class="clubs-grid">\n'
-                     + ''.join(club_html(i, known) for i in sorted(day, key=order)) + '</div></section>\n')
+                     + ''.join(club_html(i) for i in sorted(day, key=order)) + '</div></section>\n')
     new = replace_between(source, '<section class="clubs-day"', '<aside class="clubs-friday">', sections, path)
+    used = {club_category(i) for i in items}
+    groups = [c for c in CATEGORIES if c in used] + sorted(used - set(CATEGORIES))
+    options = '<option value="all">All activities</option>' + ''.join(
+        f'<option value="{category_key(c)}">{esc(c)}</option>' for c in groups)
+    new = re.sub(r'(<select id="club-activity" name="activity">).*?(</select>)', lambda m: m.group(1) + options + m.group(2), new, count=1, flags=re.S)
     label = f'{year} {term}'
     new = re.sub(r'\d{4}-\d{2} Term \w+( Clubs)', lambda m: label + m.group(1), new)
     new = re.sub(r'(Browse Greenacre’s )\d{4}-\d{2} Term \w+', lambda m: m.group(1) + label, new)
@@ -188,11 +189,9 @@ def build_clubs(part):
     intro = 'learning/clubs-ecas/index.html'
     text = (ROOT / intro).read_text()
     write_if_changed(intro, re.sub(r'(View )\d{4}-\d{2} Term \w+( Clubs)', lambda m: m.group(1) + label + m.group(2), text))
-    for i in items:
-        t = club_title(i['title'])
-        if t not in known:
-            notes.append(f'Clubs: new club "{t}" shown as {ACTIVITY_LABEL[club_activity(t, i.get("category"), known)]}; '
-                         f'add it to scripts/greensims/club-activities.json to choose another colour.')
+    for c in sorted(used - set(CATEGORIES)):
+        notes.append(f'Clubs: GreenSIMS category "{c}" is new to the website and shows in grey; '
+                     f'add it to CATEGORIES in scripts/greensims/update-from-greensims.py to give it a colour.')
 
 
 # --------------------------------------------------------------------------- lunch menu
