@@ -257,7 +257,6 @@ Most of the site is not tied to a year, but these parts are. Work through them o
 6. **Footer logos:** check the accreditation logos are still right (for example the ISQM "candidate school" logo once the school is accredited). They are in `partials/footer.html`; run `build-shared.py` after a change.
 7. **Jobs:** remove any filled jobs (see Job vacancies).
 
-No yearly change needed: the enquiry form's "Hoped-for start" choices are the next three term starts (January, April, August), worked out from today's date by `assets/enquiry-form.js`. If the term start months ever change, edit `TERM_MONTHS` there.
-
 8. **Translations:** every changed English line needs its five translations (see Other languages), then run all the checks in section 10.
 
+No yearly change needed: the enquiry form's "Hoped-for start" choices are the next three term starts (January, April, August), worked out from today's date by `assets/enquiry-form.js`. If the term start months ever change, edit `TERM_MONTHS` there.
