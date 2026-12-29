@@ -27,6 +27,34 @@
     de: { sending: 'Wird gesendet...', send: 'Anfrage senden', thanks: 'Vielen Dank, wir haben Ihre Anfrage erhalten', reply: 'Das Aufnahmeteam antwortet per E-Mail, meist innerhalb von zwei Schultagen.' }
   };
   var text = TEXT[document.documentElement.lang] || TEXT.en;
+  // Hoped-for start: the next three term starts (January, April, August), worked
+  // out from today's date so the choices never go out of date. Each is placed after
+  // "As soon as possible"; the school receives the English wording (e.g. "April 2027").
+  (function addTermStarts() {
+    var select = document.getElementById('eq-start');
+    var asap = select && select.options[1];
+    if (!asap) return;
+    var TERM_MONTHS = [0, 3, 7];
+    var lang = document.documentElement.lang || 'en';
+    var locale = lang === 'th' ? 'th-TH-u-ca-gregory' : lang;
+    var now = new Date();
+    var year = now.getFullYear(), starts = [];
+    while (starts.length < 3) {
+      TERM_MONTHS.forEach(function (month) {
+        if (starts.length < 3 && (year > now.getFullYear() || month > now.getMonth())) starts.push(new Date(year, month, 1));
+      });
+      year++;
+    }
+    var after = asap.nextSibling;
+    starts.forEach(function (date) {
+      var option = document.createElement('option');
+      option.value = date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      var month = date.toLocaleDateString(locale, { month: 'long' });
+      option.textContent = month.charAt(0).toUpperCase() + month.slice(1) + ' ' + date.getFullYear();
+      select.insertBefore(option, after);
+    });
+  })();
+
   var value = function (id) { return (document.getElementById(id).value || '').trim(); };
 
   function openEmail() {
